@@ -36,5 +36,16 @@ The top-level numeric prefixes represent method evolution, not a claim that
 every experiment completed successfully.
 
 The repository intentionally omits model weights and large regenerable tensors.
-The final archive is about 68 MiB; every JSON and JSONL artifact was parsed
-successfully during assembly.
+After adding the integrated report, the working tree is about 102 MiB. Every
+JSON and JSONL artifact was parsed successfully during assembly and report
+integration.
+
+## Post-final-RMSNorm code reconciliation
+
+The consolidated source tree was compared against this repository before the
+integrated technical report was added. Implementations already present under
+`src/local_p50c/` and `src/remote_a2/` were not duplicated. The reconciliation
+added only the previously omitted postnorm-specific editors, compact-stat
+builder, editor-ready neuron converter, and historical neuron/ranking
+workflows. Model weights, full activation tensors, caches, and transient run
+state remain excluded.

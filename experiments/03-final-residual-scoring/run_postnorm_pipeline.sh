@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO=$(cd "$SCRIPT_DIR/../.." && pwd)
 RUN_DIR=/data01/yt/overthinking-runs/20261210-final-resid-postnorm
 WORK=$RUN_DIR/formal
-TOOLS=/data01/yt/vllm-ascend-wangrong97-overthinking/tools/overthinking
+TOOLS=$REPO/src/remote_a2
 LAUNCH=/data01/yt/overthinking-runs/20261208-102909-dsv41-half-w4a8-aime25/launch.json
 PROBES=/data01/yt/overthinking-runs/20261208-102909-dsv41-half-w4a8-aime25/probes-curated-overthinking-4.json
 CKPT=/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119

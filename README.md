@@ -33,6 +33,8 @@ tests/
 experiments/
   01-...08-...      按时间和方法演进排列的原始结果、报告与日志
 docs/
+  overthinking-p50c-technical-report/
+                    自包含 HTML 技术报告、离线前端资产和分析工作簿
   overthinking-p50c-experiment-summary.md
                     Smart Benchmark v2.0 中的原始分析报告
   experiment-summary-original.md  实验过程长文记录
@@ -43,6 +45,10 @@ figures/
   probe-activation/  4 组探针的路由和专家激活图、数据、脚本与结论
   neuron-selection/ 神经元选列演进、排名和 postnorm 对比图
 ```
+
+完整技术报告入口：
+[`docs/overthinking-p50c-technical-report/overthinking-p50c-technical-report.html`](docs/overthinking-p50c-technical-report/overthinking-p50c-technical-report.html)。
+报告使用仓库内 KaTeX、ECharts、字体、图表和分析工作簿，不依赖外部 CDN。
 
 `experiments/00-badcase-selection/` 预留给历史 badcase 筛选证据。整理期间原始目录
 被外部任务移走，原始 JSON 未被重建；相关已确认结论仍记录在
@@ -73,6 +79,8 @@ NPU 采集和权重编辑需要完整 vLLM Ascend 运行环境、原始 checkpoi
   Layer 39 `ffn_out` 自相关方向直接编辑。
 - 神经元列选择使用“原始曲线拐点门禁 + 累计贡献 knee”，不使用固定 64 列。
 - `paired_diff_loose` 会用全局均值补缺失侧，其分数必须与 coverage 一起解读。
+- Norm 前复现使用 `a2_edit_finalresid.py`，Norm 后扫描使用
+  `a2_edit_postnorm.py`；两条路径的末层方向、专家排名和列清单不得混用。
 
 ## 未纳入内容
 

@@ -10,11 +10,22 @@ import sys
 
 
 RUN = Path(__file__).resolve().parent
-SOURCE = Path(
-    "/data01/yt/smart-benchmark-evals/overthinking/norm-after-alpha-search"
+REPO = Path(__file__).resolve().parents[2]
+EDITOR = REPO / "src/local_p50c/a2_edit_postnorm.py"
+INPUTS = Path(os.environ.get("OVERTHINKING_POSTNORM_INPUTS", RUN / "inputs"))
+STATS = INPUTS / "probe_stats_compact.pt"
+FINAL_RESID = INPUTS / "final_resid.pt"
+SCORE = REPO / "experiments/03-final-residual-scoring/rescored-postnorm.json"
+NEURONS = (
+    REPO
+    / "experiments/03-final-residual-scoring/neuron-selection-editor.json"
 )
-EDITOR = SOURCE / "tools/overthinking/a2_edit_postnorm.py"
-BASE = Path("/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119")
+BASE = Path(
+    os.environ.get(
+        "OVERTHINKING_BASE_CHECKPOINT",
+        "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119",
+    )
+)
 ALPHAS = (0.25, 0.5, 0.75, 1, 2, 3, 4, 5, 6)
 
 
@@ -72,13 +83,13 @@ def main():
                 str(EDITOR),
                 "edit",
                 "--stats",
-                str(SOURCE / "inputs/alpha5/probe_stats_compact.pt"),
+                str(STATS),
                 "--score",
-                str(SOURCE / "results/postnorm/rescored-postnorm.json"),
+                str(SCORE),
                 "--neurons",
-                str(SOURCE / "results/postnorm/neuron-selection-editor.json"),
+                str(NEURONS),
                 "--final-resid",
-                str(SOURCE / "inputs/postnorm/final_resid.pt"),
+                str(FINAL_RESID),
                 "--ckpt",
                 str(BASE),
                 "--min-pairs",
@@ -92,7 +103,7 @@ def main():
             with log_path.open("wb") as log:
                 result = subprocess.run(
                     command,
-                    cwd=SOURCE,
+                    cwd=REPO,
                     env=os.environ | {"TORCH_DEVICE_BACKEND_AUTOLOAD": "0"},
                     stdout=log,
                     stderr=subprocess.STDOUT,

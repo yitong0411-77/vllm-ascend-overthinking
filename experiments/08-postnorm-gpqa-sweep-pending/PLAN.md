@@ -13,6 +13,13 @@
 - 不开启 profiling。
 - 每个 alpha 使用独立 post-final-RMSNorm 编辑权重，不跨权重复用生成结果。
 
+## 权重重建输入
+
+`build_weights.py` 使用仓库内编辑器、重打分结果和冻结列清单。两个可重新生成的
+张量由 `.gitignore` 排除，运行前放到 `inputs/probe_stats_compact.pt` 和
+`inputs/final_resid.pt`；也可用 `OVERTHINKING_POSTNORM_INPUTS` 指向其所在目录。
+基础 checkpoint 可通过 `OVERTHINKING_BASE_CHECKPOINT` 覆盖。
+
 ## 当前进度
 
 - [x] 核对 norm 后方向、5 个专家和对应神经元列

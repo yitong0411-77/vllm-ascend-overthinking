@@ -1,5 +1,14 @@
 # Experiment Index
 
+## Integrated HTML technical report
+
+目录：[`overthinking-p50c-technical-report/`](overthinking-p50c-technical-report/)
+
+- 主报告：[`overthinking-p50c-technical-report.html`](overthinking-p50c-technical-report/overthinking-p50c-technical-report.html)
+- 覆盖原理公式、探针选择与片段示意、final-resid v2 alpha=5 分层结论，以及
+  AIME 2025/2026 和 GPQA Diamond 的逐题逐 seed token 图表与完整明细。
+- 报告目录包含离线 ECharts、KaTeX、字体、SVG 图和分析工作簿。
+
 ## 01 Stage-one alpha=6 regression
 
 目录：`experiments/01-stage1-alpha6-regression/`
