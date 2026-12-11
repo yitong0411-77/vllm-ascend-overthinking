@@ -1,0 +1,15 @@
+[2239995:2239995:20261209,133020.934297:WARNING crashpad_client_linux.cc:377] prctl: Invalid argument (22)
+ERROR: ld.so: object '/root/.trae-cn-server/bin/stable-dce498ce06253fb6bdaf87f28f1cf7948d61e86f-debian10/modules/sandbox/sbox.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+layer 0: scored 32/368 experts
+layer 0: scored 64/368 experts
+layer 0: scored 96/368 experts
+layer 0: scored 128/368 experts
+layer 0: scored 160/368 experts
+layer 0: scored 192/368 experts
+layer 0: scored 224/368 experts
+layer 0: scored 256/368 experts
+layer 0: scored 288/368 experts
+layer 0: scored 320/368 experts
+layer 0: scored 352/368 experts
+layer 0: scored 368/368 experts
+saved /tmp/remote-a2-score-layer1.json: 368 targets, selected 2

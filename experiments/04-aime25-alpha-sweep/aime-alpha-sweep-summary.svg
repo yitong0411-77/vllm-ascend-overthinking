@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect width="1120" height="560" fill="#FFFFFF"/>
+<text x="40" y="42" font-size="21" font-weight="700" fill="#171717">AIME25 final-resid v2：α 遍历六组结果（每组 30 题 × 3 seed = 90 条）</text>
+<text x="70" y="86" font-size="16" font-weight="600" fill="#171717">① 准确率（%）</text>
+<text x="62" y="118" font-size="12" fill="#52525B" transform="rotate(-90 62 300)">准确率 %</text>
+<line x1="70" y1="450.0" x2="540" y2="450.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="62" y="454.0" font-size="11" fill="#52525B" text-anchor="end">95</text>
+<line x1="70" y1="382.0" x2="540" y2="382.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="62" y="386.0" font-size="11" fill="#52525B" text-anchor="end">96</text>
+<line x1="70" y1="314.0" x2="540" y2="314.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="62" y="318.0" font-size="11" fill="#52525B" text-anchor="end">97</text>
+<line x1="70" y1="246.0" x2="540" y2="246.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="62" y="250.0" font-size="11" fill="#52525B" text-anchor="end">98</text>
+<line x1="70" y1="178.0" x2="540" y2="178.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="62" y="182.0" font-size="11" fill="#52525B" text-anchor="end">99</text>
+<line x1="70" y1="110.0" x2="540" y2="110.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="62" y="114.0" font-size="11" fill="#52525B" text-anchor="end">100</text>
+<rect x="97.7" y="185.5" width="46" height="264.5" rx="4" fill="#A1A1AA"/>
+<text x="120.7" y="178.5" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">98.89</text>
+<text x="120.7" y="470" font-size="12" fill="#52525B" text-anchor="middle">α=3</text>
+<rect x="171.4" y="185.5" width="46" height="264.5" rx="4" fill="#A1A1AA"/>
+<text x="194.4" y="178.5" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">98.89</text>
+<text x="194.4" y="470" font-size="12" fill="#52525B" text-anchor="middle">α=4</text>
+<rect x="245.1" y="110.0" width="46" height="340.0" rx="4" fill="#02743B"/>
+<text x="268.1" y="103.0" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">100.00</text>
+<text x="268.1" y="470" font-size="12" fill="#52525B" text-anchor="middle">α=5</text>
+<rect x="318.9" y="110.0" width="46" height="340.0" rx="4" fill="#A1A1AA"/>
+<text x="341.9" y="103.0" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">100.00</text>
+<text x="341.9" y="470" font-size="12" fill="#52525B" text-anchor="middle">α=6</text>
+<rect x="392.6" y="110.0" width="46" height="340.0" rx="4" fill="#80C1FF"/>
+<text x="415.6" y="103.0" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">100.00</text>
+<text x="415.6" y="470" font-size="12" fill="#52525B" text-anchor="middle">原生FP8</text>
+<rect x="466.3" y="185.5" width="46" height="264.5" rx="4" fill="#80C1FF"/>
+<text x="489.3" y="178.5" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">98.89</text>
+<text x="489.3" y="470" font-size="12" fill="#52525B" text-anchor="middle">未编辑W4A8</text>
+<line x1="70" y1="450" x2="540" y2="450" stroke="#171717" stroke-width="1.2"/>
+<text x="610" y="86" font-size="16" font-weight="600" fill="#171717">② 平均输出 token（含推理与答案）</text>
+<text x="602" y="118" font-size="12" fill="#52525B" transform="rotate(-90 602 300)">平均 completion token</text>
+<line x1="610" y1="450.0" x2="1080" y2="450.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="602" y="454.0" font-size="11" fill="#52525B" text-anchor="end">6000</text>
+<line x1="610" y1="365.0" x2="1080" y2="365.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="602" y="369.0" font-size="11" fill="#52525B" text-anchor="end">6400</text>
+<line x1="610" y1="280.0" x2="1080" y2="280.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="602" y="284.0" font-size="11" fill="#52525B" text-anchor="end">6800</text>
+<line x1="610" y1="195.0" x2="1080" y2="195.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="602" y="199.0" font-size="11" fill="#52525B" text-anchor="end">7200</text>
+<line x1="610" y1="110.0" x2="1080" y2="110.0" stroke="#D4D4D8" stroke-width="1"/>
+<text x="602" y="114.0" font-size="11" fill="#52525B" text-anchor="end">7600</text>
+<line x1="610" y1="218.5" x2="1080" y2="218.5" stroke="#80C1FF" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1076" y="213.5" font-size="10.5" fill="#52525B" text-anchor="end">原生 7089</text>
+<line x1="610" y1="234.6" x2="1080" y2="234.6" stroke="#A1A1AA" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1076" y="229.6" font-size="10.5" fill="#52525B" text-anchor="end">W4A8 7014</text>
+<rect x="637.7" y="200.4" width="46" height="249.6" rx="4" fill="#A1A1AA"/>
+<text x="660.7" y="193.4" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">7,174</text>
+<text x="660.7" y="470" font-size="12" fill="#52525B" text-anchor="middle">α=3</text>
+<rect x="711.4" y="256.1" width="46" height="193.9" rx="4" fill="#A1A1AA"/>
+<text x="734.4" y="249.1" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">6,913</text>
+<text x="734.4" y="470" font-size="12" fill="#52525B" text-anchor="middle">α=4</text>
+<rect x="785.1" y="362.5" width="46" height="87.5" rx="4" fill="#02743B"/>
+<text x="808.1" y="355.5" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">6,412</text>
+<text x="808.1" y="470" font-size="12" fill="#52525B" text-anchor="middle">α=5</text>
+<rect x="858.9" y="169.8" width="46" height="280.2" rx="4" fill="#A1A1AA"/>
+<text x="881.9" y="162.8" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">7,319</text>
+<text x="881.9" y="470" font-size="12" fill="#52525B" text-anchor="middle">α=6</text>
+<rect x="932.6" y="218.5" width="46" height="231.5" rx="4" fill="#80C1FF"/>
+<text x="955.6" y="211.5" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">7,089</text>
+<text x="955.6" y="470" font-size="12" fill="#52525B" text-anchor="middle">原生FP8</text>
+<rect x="1006.3" y="234.6" width="46" height="215.4" rx="4" fill="#80C1FF"/>
+<text x="1029.3" y="227.6" font-size="12" font-weight="600" fill="#171717" text-anchor="middle">7,014</text>
+<text x="1029.3" y="470" font-size="12" fill="#52525B" text-anchor="middle">未编辑W4A8</text>
+<line x1="610" y1="450" x2="1080" y2="450" stroke="#171717" stroke-width="1.2"/>
+<rect x="70" y="498" width="14" height="14" rx="3" fill="#02743B"/><text x="92" y="510" font-size="12.5" fill="#171717">α=5（达标剂量）</text>
+<rect x="228" y="498" width="14" height="14" rx="3" fill="#A1A1AA"/><text x="250" y="510" font-size="12.5" fill="#171717">α=3/4/6 编辑组</text>
+<rect x="392" y="498" width="14" height="14" rx="3" fill="#80C1FF"/><text x="414" y="510" font-size="12.5" fill="#171717">基线组（原生 / 未编辑量化）</text>
+<text x="610" y="510" font-size="12" fill="#52525B">数据来源：report.json / REPORT.md；全部 540 条零触顶、零循环、零空答案</text>
+</svg>

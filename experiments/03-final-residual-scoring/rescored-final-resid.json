@@ -1,0 +1,1278 @@
+{
+  "identity": {
+    "stats_sha256": "817e3b7d853591ff764590074200d01175d8cb54f28dcb3b4fde057976b323e1",
+    "final_resid_sha256": "93e937f71aa3dee718c08628d718feefd7a4631ebf062bc09b617a7b762c797d",
+    "checkpoint_index_sha256": "547c79d02153469bab253347211b0529c515987637c61e4817b0a4be9d1d16fe",
+    "final_resid_manifest_sha256": "8c65b9d45be5d280c245659e2f747029f69a3626b307d0f2b412cd455c62a9e8"
+  },
+  "direction_rule": {
+    "layers_0_to_38": "normalize(paired_diff(ffn_in)[l+1])",
+    "layer_39": "normalize(paired_diff(pre_final_norm_residual))"
+  },
+  "elbow": {
+    "method": "multiscale_piecewise_linear",
+    "positive_targets": 7390,
+    "windows_requested": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "min_segment": 5,
+    "min_fit_improvement": 0.5,
+    "fits": [
+      {
+        "window": 128,
+        "cutoff_rank": 11,
+        "one_line_sse": 1.5494957247513743,
+        "two_line_sse": 0.20264201418707195,
+        "fit_improvement": 0.869220669053742
+      },
+      {
+        "window": 256,
+        "cutoff_rank": 12,
+        "one_line_sse": 1.9304038695826644,
+        "two_line_sse": 0.2256305735385929,
+        "fit_improvement": 0.8831174257916442
+      },
+      {
+        "window": 512,
+        "cutoff_rank": 13,
+        "one_line_sse": 2.1710638339991113,
+        "two_line_sse": 0.24076098201328427,
+        "fit_improvement": 0.8891046047366552
+      },
+      {
+        "window": 1024,
+        "cutoff_rank": 13,
+        "one_line_sse": 2.3135436863994414,
+        "two_line_sse": 0.2511860178680096,
+        "fit_improvement": 0.8914280204239716
+      }
+    ],
+    "status": "selected",
+    "cutoff_rank": 12,
+    "contributing_windows": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "breakpoint_spread": [
+      11,
+      13
+    ],
+    "cutoff_q": 15.235077857971191,
+    "next_q": 14.987468719482422
+  },
+  "counts": {
+    "scored_experts": 13549,
+    "baseline_elbow": 18,
+    "rescored_elbow": 12
+  },
+  "layer_distribution": {
+    "baseline_elbow": {
+      "37": 1,
+      "38": 1,
+      "39": 16
+    },
+    "rescored_elbow": {
+      "37": 1,
+      "38": 1,
+      "39": 10
+    },
+    "baseline_top18": {
+      "37": 1,
+      "38": 1,
+      "39": 16
+    },
+    "rescored_top18": {
+      "37": 1,
+      "38": 2,
+      "39": 15
+    }
+  },
+  "overlap": {
+    "elbow_intersection": 12,
+    "elbow_baseline_only": [
+      [
+        39,
+        7
+      ],
+      [
+        39,
+        82
+      ],
+      [
+        39,
+        83
+      ],
+      [
+        39,
+        218
+      ],
+      [
+        39,
+        312
+      ],
+      [
+        39,
+        313
+      ]
+    ],
+    "elbow_rescored_only": []
+  },
+  "baseline_targets_sign_flips": 0,
+  "tracked_baseline_targets": [
+    {
+      "layer": 39,
+      "expert": 19,
+      "q_baseline": 125.15306091308594,
+      "q_rescored": 36.658138275146484,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 2,
+        "repeat_sequences": 4,
+        "complete_pairs": 2
+      }
+    },
+    {
+      "layer": 37,
+      "expert": 290,
+      "q_baseline": 100.49409484863281,
+      "q_rescored": 100.49409484863281,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 331,
+      "q_baseline": 89.6764144897461,
+      "q_rescored": 42.83844757080078,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 269,
+      "q_baseline": 89.05868530273438,
+      "q_rescored": 39.658363342285156,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 119,
+      "q_baseline": 80.28497314453125,
+      "q_rescored": 36.308162689208984,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 38,
+      "expert": 383,
+      "q_baseline": 68.46939086914062,
+      "q_rescored": 68.46939086914062,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 327,
+      "q_baseline": 67.66236114501953,
+      "q_rescored": 25.48691177368164,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 3,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 103,
+      "q_baseline": 60.39304733276367,
+      "q_rescored": 21.38329315185547,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 351,
+      "q_baseline": 49.066532135009766,
+      "q_rescored": 15.235077857971191,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 12,
+      "q_baseline": 48.644432067871094,
+      "q_rescored": 21.632144927978516,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 83,
+      "q_baseline": 35.29235076904297,
+      "q_rescored": 14.987468719482422,
+      "sign_flipped": false,
+      "still_in_elbow": false,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 42,
+      "q_baseline": 33.4702033996582,
+      "q_rescored": 16.609390258789062,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 188,
+      "q_baseline": 33.07051086425781,
+      "q_rescored": 35.287353515625,
+      "sign_flipped": false,
+      "still_in_elbow": true,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 7,
+      "q_baseline": 28.18194007873535,
+      "q_rescored": 12.201693534851074,
+      "sign_flipped": false,
+      "still_in_elbow": false,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 82,
+      "q_baseline": 27.163530349731445,
+      "q_rescored": 11.575347900390625,
+      "sign_flipped": false,
+      "still_in_elbow": false,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 313,
+      "q_baseline": 23.154443740844727,
+      "q_rescored": 9.630053520202637,
+      "sign_flipped": false,
+      "still_in_elbow": false,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 312,
+      "q_baseline": 21.119258880615234,
+      "q_rescored": 9.971933364868164,
+      "sign_flipped": false,
+      "still_in_elbow": false,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "expert": 218,
+      "q_baseline": 16.28110694885254,
+      "q_rescored": 6.236588954925537,
+      "sign_flipped": false,
+      "still_in_elbow": false,
+      "coverage": {
+        "valid_sequences": 1,
+        "repeat_sequences": 2,
+        "complete_pairs": 0
+      }
+    }
+  ],
+  "selection": [
+    {
+      "layer": 37,
+      "key": 290,
+      "name": "layers.37.ffn.experts.290.w2.weight",
+      "q": 100.49409484863281,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 38,
+      "key": 383,
+      "name": "layers.38.ffn.experts.383.w2.weight",
+      "q": 68.46939086914062,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 331,
+      "name": "layers.39.ffn.experts.331.w2.weight",
+      "q": 42.83844757080078,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "key": 269,
+      "name": "layers.39.ffn.experts.269.w2.weight",
+      "q": 39.658363342285156,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 19,
+      "name": "layers.39.ffn.experts.19.w2.weight",
+      "q": 36.658138275146484,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 2,
+        "repeat_sequences": 4,
+        "complete_pairs": 2
+      }
+    },
+    {
+      "layer": 39,
+      "key": 119,
+      "name": "layers.39.ffn.experts.119.w2.weight",
+      "q": 36.308162689208984,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 188,
+      "name": "layers.39.ffn.experts.188.w2.weight",
+      "q": 35.287353515625,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 327,
+      "name": "layers.39.ffn.experts.327.w2.weight",
+      "q": 25.48691177368164,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 3,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "key": 12,
+      "name": "layers.39.ffn.experts.12.w2.weight",
+      "q": 21.632144927978516,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 103,
+      "name": "layers.39.ffn.experts.103.w2.weight",
+      "q": 21.38329315185547,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 42,
+      "name": "layers.39.ffn.experts.42.w2.weight",
+      "q": 16.609390258789062,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 351,
+      "name": "layers.39.ffn.experts.351.w2.weight",
+      "q": 15.235077857971191,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    }
+  ],
+  "top_ranked": [
+    {
+      "layer": 37,
+      "key": 290,
+      "name": "layers.37.ffn.experts.290.w2.weight",
+      "q": 100.49409484863281,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 38,
+      "key": 383,
+      "name": "layers.38.ffn.experts.383.w2.weight",
+      "q": 68.46939086914062,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 331,
+      "name": "layers.39.ffn.experts.331.w2.weight",
+      "q": 42.83844757080078,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "key": 269,
+      "name": "layers.39.ffn.experts.269.w2.weight",
+      "q": 39.658363342285156,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 19,
+      "name": "layers.39.ffn.experts.19.w2.weight",
+      "q": 36.658138275146484,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 2,
+        "repeat_sequences": 4,
+        "complete_pairs": 2
+      }
+    },
+    {
+      "layer": 39,
+      "key": 119,
+      "name": "layers.39.ffn.experts.119.w2.weight",
+      "q": 36.308162689208984,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 188,
+      "name": "layers.39.ffn.experts.188.w2.weight",
+      "q": 35.287353515625,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 327,
+      "name": "layers.39.ffn.experts.327.w2.weight",
+      "q": 25.48691177368164,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 3,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "key": 12,
+      "name": "layers.39.ffn.experts.12.w2.weight",
+      "q": 21.632144927978516,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 103,
+      "name": "layers.39.ffn.experts.103.w2.weight",
+      "q": 21.38329315185547,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 42,
+      "name": "layers.39.ffn.experts.42.w2.weight",
+      "q": 16.609390258789062,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 351,
+      "name": "layers.39.ffn.experts.351.w2.weight",
+      "q": 15.235077857971191,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 83,
+      "name": "layers.39.ffn.experts.83.w2.weight",
+      "q": 14.987468719482422,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 7,
+      "name": "layers.39.ffn.experts.7.w2.weight",
+      "q": 12.201693534851074,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 82,
+      "name": "layers.39.ffn.experts.82.w2.weight",
+      "q": 11.575347900390625,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 312,
+      "name": "layers.39.ffn.experts.312.w2.weight",
+      "q": 9.971933364868164,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 38,
+      "key": 239,
+      "name": "layers.38.ffn.experts.239.w2.weight",
+      "q": 9.740150451660156,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 313,
+      "name": "layers.39.ffn.experts.313.w2.weight",
+      "q": 9.630053520202637,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 36,
+      "key": 53,
+      "name": "layers.36.ffn.experts.53.w2.weight",
+      "q": 9.180383682250977,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "key": 30,
+      "name": "layers.39.ffn.experts.30.w2.weight",
+      "q": 7.24362850189209,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 218,
+      "name": "layers.39.ffn.experts.218.w2.weight",
+      "q": 6.236588954925537,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 1,
+        "repeat_sequences": 2,
+        "complete_pairs": 0
+      }
+    },
+    {
+      "layer": 39,
+      "key": 120,
+      "name": "layers.39.ffn.experts.120.w2.weight",
+      "q": 5.3321685791015625,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 1,
+        "repeat_sequences": 4,
+        "complete_pairs": 1
+      }
+    },
+    {
+      "layer": 39,
+      "key": 26,
+      "name": "layers.39.ffn.experts.26.w2.weight",
+      "q": 5.048583984375,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 362,
+      "name": "layers.39.ffn.experts.362.w2.weight",
+      "q": 4.484103202819824,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 215,
+      "name": "layers.39.ffn.experts.215.w2.weight",
+      "q": 3.9842946529388428,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 38,
+      "key": 263,
+      "name": "layers.38.ffn.experts.263.w2.weight",
+      "q": 3.756969451904297,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 101,
+      "name": "layers.39.ffn.experts.101.w2.weight",
+      "q": 3.449225664138794,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 92,
+      "name": "layers.39.ffn.experts.92.w2.weight",
+      "q": 3.116546154022217,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 286,
+      "name": "layers.39.ffn.experts.286.w2.weight",
+      "q": 2.9551007747650146,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 356,
+      "name": "layers.39.ffn.experts.356.w2.weight",
+      "q": 2.9420149326324463,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 228,
+      "name": "layers.39.ffn.experts.228.w2.weight",
+      "q": 2.680199146270752,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 288,
+      "name": "layers.39.ffn.experts.288.w2.weight",
+      "q": 2.5201773643493652,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 1,
+        "repeat_sequences": 1,
+        "complete_pairs": 0
+      }
+    },
+    {
+      "layer": 39,
+      "key": 61,
+      "name": "layers.39.ffn.experts.61.w2.weight",
+      "q": 2.401275634765625,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 324,
+      "name": "layers.39.ffn.experts.324.w2.weight",
+      "q": 2.2966091632843018,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 372,
+      "name": "layers.39.ffn.experts.372.w2.weight",
+      "q": 2.262784481048584,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 2,
+        "repeat_sequences": 4,
+        "complete_pairs": 2
+      }
+    },
+    {
+      "layer": 39,
+      "key": 375,
+      "name": "layers.39.ffn.experts.375.w2.weight",
+      "q": 2.2246572971343994,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 25,
+      "name": "layers.39.ffn.experts.25.w2.weight",
+      "q": 2.1733529567718506,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 254,
+      "name": "layers.39.ffn.experts.254.w2.weight",
+      "q": 2.120032787322998,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 38,
+      "key": 295,
+      "name": "layers.38.ffn.experts.295.w2.weight",
+      "q": 2.003842830657959,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 354,
+      "name": "layers.39.ffn.experts.354.w2.weight",
+      "q": 1.8525781631469727,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 265,
+      "name": "layers.39.ffn.experts.265.w2.weight",
+      "q": 1.8439445495605469,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "key": 99,
+      "name": "layers.39.ffn.experts.99.w2.weight",
+      "q": 1.7642641067504883,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 38,
+      "key": 301,
+      "name": "layers.38.ffn.experts.301.w2.weight",
+      "q": 1.7529098987579346,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 38,
+      "key": 372,
+      "name": "layers.38.ffn.experts.372.w2.weight",
+      "q": 1.7246875762939453,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 1,
+        "repeat_sequences": 2,
+        "complete_pairs": 1
+      }
+    },
+    {
+      "layer": 39,
+      "key": 360,
+      "name": "layers.39.ffn.experts.360.w2.weight",
+      "q": 1.717771053314209,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 25,
+      "key": 77,
+      "name": "layers.25.ffn.experts.77.w2.weight",
+      "q": 1.6544773578643799,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 3,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "key": 290,
+      "name": "layers.39.ffn.experts.290.w2.weight",
+      "q": 1.5984545946121216,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 2,
+        "repeat_sequences": 3,
+        "complete_pairs": 2
+      }
+    },
+    {
+      "layer": 39,
+      "key": 190,
+      "name": "layers.39.ffn.experts.190.w2.weight",
+      "q": 1.5919606685638428,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 37,
+      "key": 381,
+      "name": "layers.37.ffn.experts.381.w2.weight",
+      "q": 1.5311965942382812,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "key": 182,
+      "name": "layers.39.ffn.experts.182.w2.weight",
+      "q": 1.5298407077789307,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 346,
+      "name": "layers.39.ffn.experts.346.w2.weight",
+      "q": 1.485656976699829,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 35,
+      "key": 341,
+      "name": "layers.35.ffn.experts.341.w2.weight",
+      "q": 1.4418163299560547,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 1,
+        "repeat_sequences": 4,
+        "complete_pairs": 1
+      }
+    },
+    {
+      "layer": 36,
+      "key": 307,
+      "name": "layers.36.ffn.experts.307.w2.weight",
+      "q": 1.4244513511657715,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 4,
+      "name": "layers.39.ffn.experts.4.w2.weight",
+      "q": 1.39548659324646,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 15,
+      "key": 104,
+      "name": "layers.15.ffn.experts.104.w2.weight",
+      "q": 1.3931587934494019,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 1,
+        "repeat_sequences": 2,
+        "complete_pairs": 1
+      }
+    },
+    {
+      "layer": 39,
+      "key": 84,
+      "name": "layers.39.ffn.experts.84.w2.weight",
+      "q": 1.3757694959640503,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 37,
+      "key": 199,
+      "name": "layers.37.ffn.experts.199.w2.weight",
+      "q": 1.3429310321807861,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 1,
+        "repeat_sequences": 3,
+        "complete_pairs": 1
+      }
+    },
+    {
+      "layer": 39,
+      "key": 62,
+      "name": "layers.39.ffn.experts.62.w2.weight",
+      "q": 1.2982254028320312,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 6,
+      "name": "layers.39.ffn.experts.6.w2.weight",
+      "q": 1.2881617546081543,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 212,
+      "name": "layers.39.ffn.experts.212.w2.weight",
+      "q": 1.2714025974273682,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 39,
+      "key": 151,
+      "name": "layers.39.ffn.experts.151.w2.weight",
+      "q": 1.264048457145691,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 1,
+        "repeat_sequences": 3,
+        "complete_pairs": 1
+      }
+    },
+    {
+      "layer": 39,
+      "key": 244,
+      "name": "layers.39.ffn.experts.244.w2.weight",
+      "q": 1.2483426332473755,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    },
+    {
+      "layer": 27,
+      "key": 105,
+      "name": "layers.27.ffn.experts.105.w2.weight",
+      "q": 1.1978719234466553,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 3,
+        "repeat_sequences": 4,
+        "complete_pairs": 3
+      }
+    },
+    {
+      "layer": 39,
+      "key": 87,
+      "name": "layers.39.ffn.experts.87.w2.weight",
+      "q": 1.1942485570907593,
+      "m": 2304,
+      "coverage": {
+        "valid_sequences": 4,
+        "repeat_sequences": 4,
+        "complete_pairs": 4
+      }
+    }
+  ]
+}

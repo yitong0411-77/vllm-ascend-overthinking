@@ -1,0 +1,17 @@
+{
+  "source": "https://huggingface.co/datasets/MathArena/aime_2026",
+  "mirror_download": "https://hf-mirror.com/datasets/MathArena/aime_2026/resolve/main/data/train-00000-of-00001.parquet",
+  "source_parquet_sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+  "frozen_jsonl_sha256": "10fea4a25f824984c79d7a4752f6c5d16f4d90da028f839410cbc09b522d0409",
+  "rows": 30,
+  "cross_check": {
+    "source": "https://huggingface.co/datasets/math-ai/aime26",
+    "jsonl_sha256": "52822957957a3f577d1e9706c36a66a8108a3f99b6aff424cfb72dff0094a9ee",
+    "answers_match_in_order": true,
+    "exact_problem_text_matches": 28,
+    "corrected_problem_ids_in_matharena": [
+      10,
+      13
+    ]
+  }
+}

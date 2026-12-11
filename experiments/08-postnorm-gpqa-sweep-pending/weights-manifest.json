@@ -1,0 +1,125 @@
+{
+  "schema": "postnorm-alpha-checkpoint-batch-v1",
+  "base_checkpoint": "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119",
+  "editor": "/data01/yt/smart-benchmark-evals/overthinking/norm-after-alpha-search/tools/overthinking/a2_edit_postnorm.py",
+  "editor_sha256": "cdbb97c025422a47aa3fbd2bbd3d0f8ce8976c6168b65453ae9e8ca4562563d0",
+  "variants": [
+    {
+      "arm": "alpha0p25",
+      "alpha": 0.25,
+      "checkpoint": "/data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha0p25",
+      "integrity_sha256": "d623ed1e8b373513388881c2d108d415d5db0f8f14e1b58397af550a33467e8f",
+      "affected_shards": {
+        "model-00040-of-00048.safetensors": "c82cf0809bd2265214d186368fac88f3300107fde2626a4cd21dce668f3f5173",
+        "model-00041-of-00048.safetensors": "6c81bce9d733f0e71057d62c21729cb7f06aee604d302b1ec71cb2546de6494a",
+        "model-00042-of-00048.safetensors": "698dedaefab2701c6daba9fd62eea68a52ec3e1ab5bf782ac5ab37608d2a14ba"
+      },
+      "targets": 5,
+      "columns": 464
+    },
+    {
+      "arm": "alpha0p5",
+      "alpha": 0.5,
+      "checkpoint": "/data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha0p5",
+      "integrity_sha256": "493abfbbf5fa5cdadb407217f0f9392a250d696fbe15e2eafe61f07b79d1a9e5",
+      "affected_shards": {
+        "model-00040-of-00048.safetensors": "348f2ba3248e597af2bfe6616574571abcfc897b38d0df9bc0fbe6e6eef97ad7",
+        "model-00041-of-00048.safetensors": "7c1691189757a4f6ad619b5432e2667a80862e2a9a1f51bb2c9e9a2054a75906",
+        "model-00042-of-00048.safetensors": "862d16bf35e16daa27bb1fd8adb9d5c99c39a8941c13d7da116f9135032ab421"
+      },
+      "targets": 5,
+      "columns": 464
+    },
+    {
+      "arm": "alpha0p75",
+      "alpha": 0.75,
+      "checkpoint": "/data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha0p75",
+      "integrity_sha256": "8ad7976cdbe2a9fbc69c52d13fcb23e29394a7c118424f61514dad6b354c5b60",
+      "affected_shards": {
+        "model-00040-of-00048.safetensors": "302cfb173e3677f22b15398221f13bcaa6607c74f634b4e0438283a5b5f332a1",
+        "model-00041-of-00048.safetensors": "29b1d062ff1d76235cb9a842b50408a0eff20806d5c1d6701dbf64e9e5dd0dba",
+        "model-00042-of-00048.safetensors": "0bf4ee9294b286076515d4b143095ac0fd16615c1ac19c3519263b2c76a3784a"
+      },
+      "targets": 5,
+      "columns": 464
+    },
+    {
+      "arm": "alpha1",
+      "alpha": 1,
+      "checkpoint": "/data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha1",
+      "integrity_sha256": "821d6d60596c9917f98192ca8294f5ab02a1f2a34c230ff5fd1f7a3914dfb655",
+      "affected_shards": {
+        "model-00040-of-00048.safetensors": "0b93e206de0e4b85b5201c263a5babb77a5bd1ad4b1a81d2e5ae8cd6c6c2dddb",
+        "model-00041-of-00048.safetensors": "a39bc000ab7ab2f238a871f56bf426904a0321a2896053a02f46d666f7ccd7ce",
+        "model-00042-of-00048.safetensors": "49adfee44e45e22185118a3616e1e9465178c2d91285f08565f36d9dd4a12089"
+      },
+      "targets": 5,
+      "columns": 464
+    },
+    {
+      "arm": "alpha2",
+      "alpha": 2,
+      "checkpoint": "/data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha2",
+      "integrity_sha256": "4d70fd7677518a6ff028ccb201ecd4d9e8e5863e0830eb56674d4c1ab7179e42",
+      "affected_shards": {
+        "model-00040-of-00048.safetensors": "b1f897bc49dd79f09e2abd1736955a4293107fdabd7e9b65e2ea7682ce883f03",
+        "model-00041-of-00048.safetensors": "349ed7e044fc5c22d00cf200af66dd40493c5baa7a4afa73c03c80a41211d6e3",
+        "model-00042-of-00048.safetensors": "14cd6c2fd3bf66f6bb47843e43248e440e196011453894de989dc247222bc000"
+      },
+      "targets": 5,
+      "columns": 464
+    },
+    {
+      "arm": "alpha3",
+      "alpha": 3,
+      "checkpoint": "/data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha3",
+      "integrity_sha256": "9493615929bec0c575aa6d0f9b72c6d628c9c6a362c83a2cab8df8e9c26db849",
+      "affected_shards": {
+        "model-00040-of-00048.safetensors": "b945ceb36bae86863100f4bc624f877ec2a92f29d4f0b8196a73036133b63399",
+        "model-00041-of-00048.safetensors": "a308d7d084275a5a8a868c9f367ce29670bfb10fad56b53b466454283fcab1fb",
+        "model-00042-of-00048.safetensors": "f9c91fd726e1d8fc30b1e791472a60c03b6701374e2b49d6b6022ea5a0fc925a"
+      },
+      "targets": 5,
+      "columns": 464
+    },
+    {
+      "arm": "alpha4",
+      "alpha": 4,
+      "checkpoint": "/data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha4",
+      "integrity_sha256": "8e9f03bdd9d1d51670517742b725ae7d7c2de3608af44ad5c4928b741e461383",
+      "affected_shards": {
+        "model-00040-of-00048.safetensors": "fa9e1af813f067db41248dfe527495d4931498a811b7fdf0027965ca4bdadb21",
+        "model-00041-of-00048.safetensors": "d775e5f6b3e10ba3cf12d3e2c8013020c7f996a90a69e9edb5f32dbb1d97058b",
+        "model-00042-of-00048.safetensors": "dc3baa29cce7f517bf4a056492827960165dc2c190f4efc23f35dd6aa4f395e1"
+      },
+      "targets": 5,
+      "columns": 464
+    },
+    {
+      "arm": "alpha5",
+      "alpha": 5,
+      "checkpoint": "/data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha5",
+      "integrity_sha256": "2657558ff78fec7c80e442fcdff4735c5818aec8a266e516a60454209daefbd7",
+      "affected_shards": {
+        "model-00040-of-00048.safetensors": "a3d557a66dcacd0a0818787bb666ec7bbdb468c0022ad4c53188f031d45f78b3",
+        "model-00041-of-00048.safetensors": "ff81fe7752cbb9e2e51862200b3ee634f368cded7074180b928e4463292a1a09",
+        "model-00042-of-00048.safetensors": "8b240c0ae86ef1fdff898f923cade2b1498e7bfe65b02d81492e2bcdf9ca0284"
+      },
+      "targets": 5,
+      "columns": 464
+    },
+    {
+      "arm": "alpha6",
+      "alpha": 6,
+      "checkpoint": "/data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha6",
+      "integrity_sha256": "7f60534d32cdc201fc4d89ae92aadef38a177f71ffcaec9225118cf81faec9d7",
+      "affected_shards": {
+        "model-00040-of-00048.safetensors": "f980f278d9718c1ebc53b54fd4cd15bdd9bf2e99b655fb19e3769cb3d1d62a18",
+        "model-00041-of-00048.safetensors": "83e83969edf3f9bd2626261ac540f28cea6245cbd964459042d7d552e1218f53",
+        "model-00042-of-00048.safetensors": "1627eca3745999e93ef7cbf6ac5930ed88c2ded31bedbceac45ae22ba0121b9f"
+      },
+      "targets": 5,
+      "columns": 464
+    }
+  ]
+}

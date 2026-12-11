@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-10T10:15:01+00:00",
+  "updated_at": "2026-12-10T23:16:48+00:00",
+  "phase": "complete",
+  "active_group": null,
+  "workers": 64,
+  "seeds": [
+    7001,
+    7002,
+    7003
+  ],
+  "total_per_group": 594,
+  "completed": {
+    "w4a8": 594,
+    "alpha5": 594
+  },
+  "report": "/data01/yt/overthinking-runs/20261210-gpqa-diamond-alpha5-64x3/REPORT.md",
+  "service_stopped": true
+}

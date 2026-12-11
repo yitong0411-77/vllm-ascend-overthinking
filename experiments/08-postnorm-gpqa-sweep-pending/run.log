@@ -1,0 +1,4 @@
+[3916170:3916170:20261211,102838.467523:WARNING crashpad_client_linux.cc:377] prctl: Invalid argument (22)
+ERROR: ld.so: object '/root/.trae-cn-server/bin/stable-dce498ce06253fb6bdaf87f28f1cf7948d61e86f-debian10/modules/sandbox/sbox.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/root/.trae-cn-server/bin/stable-dce498ce06253fb6bdaf87f28f1cf7948d61e86f-debian10/modules/sandbox/sbox.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+2026-12-11T02:28:40+00:00 waiting for external NPU task: NPU process 3852352 does not belong to this service

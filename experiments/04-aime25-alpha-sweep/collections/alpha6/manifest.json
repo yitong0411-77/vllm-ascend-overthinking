@@ -1,0 +1,9 @@
+{
+  "experiment_sha256": "95533b89c2dbbe26eb8087b5eb198e08d90e2d8c0b498bc1db95776b68982687",
+  "checkpoint": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha06",
+  "alpha": 6,
+  "integrity_sha256": "e10528921f5c4822c1fc78326cbd3600e8ceee3315e4859e64cdffdbd1402ae4",
+  "total_q_before": 460.0607690811157,
+  "total_q_after": -4212.698257446289,
+  "index_sha256": "547c79d02153469bab253347211b0529c515987637c61e4817b0a4be9d1d16fe"
+}

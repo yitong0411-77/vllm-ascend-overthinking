@@ -1,0 +1,47 @@
+{
+  "label": "original-half-w4a8-heldout",
+  "base_url": "http://127.0.0.1:9000/v1",
+  "served_model": "dsv",
+  "service_models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "dsv",
+        "object": "model",
+        "created": 1796719677,
+        "owned_by": "vllm",
+        "root": "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119",
+        "parent": null,
+        "max_model_len": 135000,
+        "permission": [
+          {
+            "id": "modelperm-8b1973e1ecb62897",
+            "object": "model_permission",
+            "created": 1796719677,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "dataset_sha256": "b4e273c02d3e7fe1b74b59eae768fc8230bfb0f79539890cb56f4361caac0331",
+  "probe_audit_sha256": "2deff96aecbc70082dd4fc5425667d167a48b0e8e7d4b972db590e01b8b5e49d",
+  "seeds": [
+    7001
+  ],
+  "subset": "heldout",
+  "request": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 32768
+  },
+  "planned_requests": 26
+}

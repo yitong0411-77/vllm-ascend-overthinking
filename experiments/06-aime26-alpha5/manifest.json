@@ -1,0 +1,776 @@
+{
+  "dataset_sha256": "10fea4a25f824984c79d7a4752f6c5d16f4d90da028f839410cbc09b522d0409",
+  "source": {
+    "source": "https://huggingface.co/datasets/MathArena/aime_2026",
+    "mirror_download": "https://hf-mirror.com/datasets/MathArena/aime_2026/resolve/main/data/train-00000-of-00001.parquet",
+    "source_parquet_sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+    "frozen_jsonl_sha256": "10fea4a25f824984c79d7a4752f6c5d16f4d90da028f839410cbc09b522d0409",
+    "rows": 30,
+    "cross_check": {
+      "source": "https://huggingface.co/datasets/math-ai/aime26",
+      "jsonl_sha256": "52822957957a3f577d1e9706c36a66a8108a3f99b6aff424cfb72dff0094a9ee",
+      "answers_match_in_order": true,
+      "exact_problem_text_matches": 28,
+      "corrected_problem_ids_in_matharena": [
+        10,
+        13
+      ]
+    }
+  },
+  "seeds": [
+    7001,
+    7002,
+    7003
+  ],
+  "workers": 16,
+  "request": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 131072,
+    "n": 1
+  },
+  "prompt_suffix": "\nPlease reason step by step, and put your final answer within \\boxed{}.",
+  "models": {
+    "w4a8": {
+      "checkpoint": "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119",
+      "index_sha256": "547c79d02153469bab253347211b0529c515987637c61e4817b0a4be9d1d16fe",
+      "alpha": 0,
+      "files": {
+        "model-00001-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00001-of-00048.safetensors",
+          88224031,
+          970533624,
+          1796026988547641511,
+          1796026988547641511
+        ],
+        "model-00002-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00002-of-00048.safetensors",
+          88224030,
+          1323858272,
+          1796026986470565165,
+          1796026986470565165
+        ],
+        "model-00003-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00003-of-00048.safetensors",
+          88224057,
+          7347775032,
+          1796027273775125484,
+          1796027273775125484
+        ],
+        "model-00004-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00004-of-00048.safetensors",
+          88224056,
+          7347775032,
+          1796027259254591759,
+          1796027259254591759
+        ],
+        "model-00005-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00005-of-00048.safetensors",
+          88224052,
+          7363969784,
+          1796027200663438151,
+          1796027200663438151
+        ],
+        "model-00006-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00006-of-00048.safetensors",
+          88224051,
+          7347775032,
+          1796027186009899538,
+          1796027186009899538
+        ],
+        "model-00007-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00007-of-00048.safetensors",
+          88224048,
+          7347775032,
+          1796027141660269399,
+          1796027141660269399
+        ],
+        "model-00008-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00008-of-00048.safetensors",
+          88224050,
+          7347775032,
+          1796027171268357689,
+          1796027171268357689
+        ],
+        "model-00009-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00009-of-00048.safetensors",
+          88224055,
+          7347775032,
+          1796027244615053660,
+          1796027244615053660
+        ],
+        "model-00010-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00010-of-00048.safetensors",
+          88224042,
+          7347775032,
+          1796027053144015849,
+          1796027053144015849
+        ],
+        "model-00011-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00011-of-00048.safetensors",
+          88224058,
+          7363969784,
+          1796027288386662554,
+          1796027288386662554
+        ],
+        "model-00012-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00012-of-00048.safetensors",
+          88224047,
+          7347775032,
+          1796027126856725272,
+          1796027126856725272
+        ],
+        "model-00013-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00013-of-00048.safetensors",
+          88224053,
+          7347777368,
+          1796027215381979154,
+          1796027215381979154
+        ],
+        "model-00014-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00014-of-00048.safetensors",
+          88224043,
+          7347777368,
+          1796027067976561041,
+          1796027067976561041
+        ],
+        "model-00015-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00015-of-00048.safetensors",
+          88224046,
+          7347777368,
+          1796027112006179418,
+          1796027112006179418
+        ],
+        "model-00016-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00016-of-00048.safetensors",
+          88224040,
+          7347777368,
+          1796027023541927779,
+          1796027023541927779
+        ],
+        "model-00017-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00017-of-00048.safetensors",
+          88224041,
+          7363972128,
+          1796027038407474185,
+          1796027038407474185
+        ],
+        "model-00018-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00018-of-00048.safetensors",
+          88224049,
+          7347777368,
+          1796027156416811798,
+          1796027156416811798
+        ],
+        "model-00019-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00019-of-00048.safetensors",
+          88224044,
+          7347777368,
+          1796027082662100831,
+          1796027082662100831
+        ],
+        "model-00020-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00020-of-00048.safetensors",
+          88224054,
+          7347777368,
+          1796027230099520120,
+          1796027230099520120
+        ],
+        "model-00021-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00021-of-00048.safetensors",
+          88224045,
+          7347777368,
+          1796027097338640290,
+          1796027097338640290
+        ],
+        "model-00022-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00022-of-00048.safetensors",
+          88224059,
+          7347777368,
+          1796027303193206791,
+          1796027303193206791
+        ],
+        "model-00023-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00023-of-00048.safetensors",
+          88224063,
+          7325141888,
+          1796027348928887876,
+          1796027348928887876
+        ],
+        "model-00024-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00024-of-00048.safetensors",
+          88224062,
+          7314190168,
+          1796027334365352572,
+          1796027334365352572
+        ],
+        "model-00025-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00025-of-00048.safetensors",
+          88224061,
+          7314190168,
+          1796027319763815870,
+          1796027319763815870
+        ],
+        "model-00026-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00026-of-00048.safetensors",
+          88224064,
+          7314190168,
+          1796027363338417521,
+          1796027363338417521
+        ],
+        "model-00027-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00027-of-00048.safetensors",
+          88224066,
+          7319766184,
+          1796027392252480302,
+          1796027392252480302
+        ],
+        "model-00028-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00028-of-00048.safetensors",
+          88224065,
+          7314190168,
+          1796027377842950658,
+          1796027377842950658
+        ],
+        "model-00029-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00029-of-00048.safetensors",
+          88224067,
+          7314190168,
+          1796027406760013549,
+          1796027406760013549
+        ],
+        "model-00030-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00030-of-00048.safetensors",
+          88224068,
+          7314190168,
+          1796027421200544333,
+          1796027421200544333
+        ],
+        "model-00031-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00031-of-00048.safetensors",
+          88224069,
+          7319766184,
+          1796027435616074197,
+          1796027435616074197
+        ],
+        "model-00032-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00032-of-00048.safetensors",
+          88224070,
+          7314190168,
+          1796027449964601571,
+          1796027449964601571
+        ],
+        "model-00033-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00033-of-00048.safetensors",
+          88224071,
+          7314190168,
+          1796027464390131773,
+          1796027464390131773
+        ],
+        "model-00034-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00034-of-00048.safetensors",
+          88224072,
+          7314190168,
+          1796027478795661239,
+          1796027478795661239
+        ],
+        "model-00035-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00035-of-00048.safetensors",
+          88224073,
+          7319766184,
+          1796027493226191624,
+          1796027493226191624
+        ],
+        "model-00036-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00036-of-00048.safetensors",
+          88224074,
+          7314190168,
+          1796027507736724949,
+          1796027507736724949
+        ],
+        "model-00037-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00037-of-00048.safetensors",
+          88224075,
+          7314190168,
+          1796027522161255114,
+          1796027522161255114
+        ],
+        "model-00038-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00038-of-00048.safetensors",
+          88224076,
+          7314190168,
+          1796027536552784066,
+          1796027536552784066
+        ],
+        "model-00039-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00039-of-00048.safetensors",
+          88224077,
+          7319766184,
+          1796027551284325515,
+          1796027551284325515
+        ],
+        "model-00040-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00040-of-00048.safetensors",
+          88224078,
+          7314190168,
+          1796027565880862001,
+          1796027565880862001
+        ],
+        "model-00041-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00041-of-00048.safetensors",
+          88224079,
+          7314190168,
+          1796027580512399774,
+          1796027580512399774
+        ],
+        "model-00042-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00042-of-00048.safetensors",
+          88224080,
+          7314190168,
+          1796027595204939790,
+          1796027595204939790
+        ],
+        "model-00043-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00043-of-00048.safetensors",
+          88224033,
+          1323837624,
+          1796026991381745683,
+          1796026991381745683
+        ],
+        "model-00044-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00044-of-00048.safetensors",
+          88224034,
+          2652728736,
+          1796026996723942044,
+          1796026996723942044
+        ],
+        "model-00045-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00045-of-00048.safetensors",
+          88224035,
+          2573998176,
+          1796027002082138993,
+          1796027002082138993
+        ],
+        "model-00046-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00046-of-00048.safetensors",
+          88224036,
+          2706402896,
+          1796027007579341051,
+          1796027007579341051
+        ],
+        "model-00047-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00047-of-00048.safetensors",
+          88224028,
+          101535150936,
+          1796026758183158978,
+          1796026758183158978
+        ],
+        "model-00048-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00048-of-00048.safetensors",
+          88224029,
+          101537926640,
+          1796026983643461250,
+          1796026983643461250
+        ],
+        "model-attention-wo_a.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-attention-wo_a.safetensors",
+          88224039,
+          377493936,
+          1796027008684381668,
+          1796027008684381668
+        ],
+        "model-attention-wq_b.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-attention-wq_b.safetensors",
+          88224060,
+          943731544,
+          1796027305190280196,
+          1796027305190280196
+        ]
+      }
+    },
+    "alpha5": {
+      "checkpoint": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha05",
+      "alpha": 5,
+      "integrity_sha256": "d6bdcd02027d80b1a71314d1f6dc4d2e261e284c17b3fc9627daab90b00992bf",
+      "total_q_before": 460.0607690811157,
+      "total_q_after": -3195.6761627197266,
+      "index_sha256": "547c79d02153469bab253347211b0529c515987637c61e4817b0a4be9d1d16fe",
+      "files": {
+        "model-00001-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00001-of-00048.safetensors",
+          88224031,
+          970533624,
+          1796026988547641511,
+          1796026988547641511
+        ],
+        "model-00002-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00002-of-00048.safetensors",
+          88224030,
+          1323858272,
+          1796026986470565165,
+          1796026986470565165
+        ],
+        "model-00003-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00003-of-00048.safetensors",
+          88224057,
+          7347775032,
+          1796027273775125484,
+          1796027273775125484
+        ],
+        "model-00004-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00004-of-00048.safetensors",
+          88224056,
+          7347775032,
+          1796027259254591759,
+          1796027259254591759
+        ],
+        "model-00005-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00005-of-00048.safetensors",
+          88224052,
+          7363969784,
+          1796027200663438151,
+          1796027200663438151
+        ],
+        "model-00006-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00006-of-00048.safetensors",
+          88224051,
+          7347775032,
+          1796027186009899538,
+          1796027186009899538
+        ],
+        "model-00007-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00007-of-00048.safetensors",
+          88224048,
+          7347775032,
+          1796027141660269399,
+          1796027141660269399
+        ],
+        "model-00008-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00008-of-00048.safetensors",
+          88224050,
+          7347775032,
+          1796027171268357689,
+          1796027171268357689
+        ],
+        "model-00009-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00009-of-00048.safetensors",
+          88224055,
+          7347775032,
+          1796027244615053660,
+          1796027244615053660
+        ],
+        "model-00010-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00010-of-00048.safetensors",
+          88224042,
+          7347775032,
+          1796027053144015849,
+          1796027053144015849
+        ],
+        "model-00011-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00011-of-00048.safetensors",
+          88224058,
+          7363969784,
+          1796027288386662554,
+          1796027288386662554
+        ],
+        "model-00012-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00012-of-00048.safetensors",
+          88224047,
+          7347775032,
+          1796027126856725272,
+          1796027126856725272
+        ],
+        "model-00013-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00013-of-00048.safetensors",
+          88224053,
+          7347777368,
+          1796027215381979154,
+          1796027215381979154
+        ],
+        "model-00014-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00014-of-00048.safetensors",
+          88224043,
+          7347777368,
+          1796027067976561041,
+          1796027067976561041
+        ],
+        "model-00015-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00015-of-00048.safetensors",
+          88224046,
+          7347777368,
+          1796027112006179418,
+          1796027112006179418
+        ],
+        "model-00016-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00016-of-00048.safetensors",
+          88224040,
+          7347777368,
+          1796027023541927779,
+          1796027023541927779
+        ],
+        "model-00017-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00017-of-00048.safetensors",
+          88224041,
+          7363972128,
+          1796027038407474185,
+          1796027038407474185
+        ],
+        "model-00018-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00018-of-00048.safetensors",
+          88224049,
+          7347777368,
+          1796027156416811798,
+          1796027156416811798
+        ],
+        "model-00019-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00019-of-00048.safetensors",
+          88224044,
+          7347777368,
+          1796027082662100831,
+          1796027082662100831
+        ],
+        "model-00020-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00020-of-00048.safetensors",
+          88224054,
+          7347777368,
+          1796027230099520120,
+          1796027230099520120
+        ],
+        "model-00021-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00021-of-00048.safetensors",
+          88224045,
+          7347777368,
+          1796027097338640290,
+          1796027097338640290
+        ],
+        "model-00022-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00022-of-00048.safetensors",
+          88224059,
+          7347777368,
+          1796027303193206791,
+          1796027303193206791
+        ],
+        "model-00023-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00023-of-00048.safetensors",
+          88224063,
+          7325141888,
+          1796027348928887876,
+          1796027348928887876
+        ],
+        "model-00024-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00024-of-00048.safetensors",
+          88224062,
+          7314190168,
+          1796027334365352572,
+          1796027334365352572
+        ],
+        "model-00025-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00025-of-00048.safetensors",
+          88224061,
+          7314190168,
+          1796027319763815870,
+          1796027319763815870
+        ],
+        "model-00026-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00026-of-00048.safetensors",
+          88224064,
+          7314190168,
+          1796027363338417521,
+          1796027363338417521
+        ],
+        "model-00027-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00027-of-00048.safetensors",
+          88224066,
+          7319766184,
+          1796027392252480302,
+          1796027392252480302
+        ],
+        "model-00028-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00028-of-00048.safetensors",
+          88224065,
+          7314190168,
+          1796027377842950658,
+          1796027377842950658
+        ],
+        "model-00029-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00029-of-00048.safetensors",
+          88224067,
+          7314190168,
+          1796027406760013549,
+          1796027406760013549
+        ],
+        "model-00030-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00030-of-00048.safetensors",
+          88224068,
+          7314190168,
+          1796027421200544333,
+          1796027421200544333
+        ],
+        "model-00031-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00031-of-00048.safetensors",
+          88224069,
+          7319766184,
+          1796027435616074197,
+          1796027435616074197
+        ],
+        "model-00032-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00032-of-00048.safetensors",
+          88224070,
+          7314190168,
+          1796027449964601571,
+          1796027449964601571
+        ],
+        "model-00033-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00033-of-00048.safetensors",
+          88224071,
+          7314190168,
+          1796027464390131773,
+          1796027464390131773
+        ],
+        "model-00034-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00034-of-00048.safetensors",
+          88224072,
+          7314190168,
+          1796027478795661239,
+          1796027478795661239
+        ],
+        "model-00035-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00035-of-00048.safetensors",
+          88224073,
+          7319766184,
+          1796027493226191624,
+          1796027493226191624
+        ],
+        "model-00036-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00036-of-00048.safetensors",
+          88224074,
+          7314190168,
+          1796027507736724949,
+          1796027507736724949
+        ],
+        "model-00037-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00037-of-00048.safetensors",
+          88224075,
+          7314190168,
+          1796027522161255114,
+          1796027522161255114
+        ],
+        "model-00038-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00038-of-00048.safetensors",
+          88224076,
+          7314190168,
+          1796027536552784066,
+          1796027536552784066
+        ],
+        "model-00039-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00039-of-00048.safetensors",
+          88224077,
+          7319766184,
+          1796027551284325515,
+          1796027551284325515
+        ],
+        "model-00040-of-00048.safetensors": [
+          "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha05/model-00040-of-00048.safetensors",
+          182977711,
+          7314189728,
+          1796819573675926961,
+          1796819573677927035
+        ],
+        "model-00041-of-00048.safetensors": [
+          "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha05/model-00041-of-00048.safetensors",
+          182977712,
+          7314189728,
+          1796819576522032166,
+          1796819576524032240
+        ],
+        "model-00042-of-00048.safetensors": [
+          "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha05/model-00042-of-00048.safetensors",
+          182977713,
+          7314189728,
+          1796819581170203984,
+          1796819581172204058
+        ],
+        "model-00043-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00043-of-00048.safetensors",
+          88224033,
+          1323837624,
+          1796026991381745683,
+          1796026991381745683
+        ],
+        "model-00044-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00044-of-00048.safetensors",
+          88224034,
+          2652728736,
+          1796026996723942044,
+          1796026996723942044
+        ],
+        "model-00045-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00045-of-00048.safetensors",
+          88224035,
+          2573998176,
+          1796027002082138993,
+          1796027002082138993
+        ],
+        "model-00046-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00046-of-00048.safetensors",
+          88224036,
+          2706402896,
+          1796027007579341051,
+          1796027007579341051
+        ],
+        "model-00047-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00047-of-00048.safetensors",
+          88224028,
+          101535150936,
+          1796026758183158978,
+          1796026758183158978
+        ],
+        "model-00048-of-00048.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-00048-of-00048.safetensors",
+          88224029,
+          101537926640,
+          1796026983643461250,
+          1796026983643461250
+        ],
+        "model-attention-wo_a.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-attention-wo_a.safetensors",
+          88224039,
+          377493936,
+          1796027008684381668,
+          1796027008684381668
+        ],
+        "model-attention-wq_b.safetensors": [
+          "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119/model-attention-wq_b.safetensors",
+          88224060,
+          943731544,
+          1796027305190280196,
+          1796027305190280196
+        ]
+      },
+      "edited_shard_sha256": {
+        "model-00040-of-00048.safetensors": "a3d557a66dcacd0a0818787bb666ec7bbdb468c0022ad4c53188f031d45f78b3",
+        "model-00041-of-00048.safetensors": "ff81fe7752cbb9e2e51862200b3ee634f368cded7074180b928e4463292a1a09",
+        "model-00042-of-00048.safetensors": "d03d3eefdfba5b763b9a4c6e0dab675c95da6e478c2bcca7592b59b1b70707ff"
+      }
+    }
+  },
+  "speculative_config": {
+    "method": "dspark",
+    "num_speculative_tokens": 5,
+    "enforce_eager": false
+  },
+  "compilation_config": {
+    "mode": 0,
+    "cudagraph_mode": "FULL_DECODE_ONLY",
+    "cudagraph_capture_sizes": [
+      6,
+      12,
+      24,
+      48
+    ],
+    "max_cudagraph_capture_size": 48,
+    "cudagraph_num_of_warmups": 1
+  },
+  "original_launch_sha256": "730be5d624e49a665e7d44ffa12a3b91782b94880aacd93a40c2f36ad9b35248",
+  "accelerated_launch_sha256": "93a4a281d23b773d078218316c284931f95e22cf0a4a48d4b52d96ef2ea7cac5"
+}

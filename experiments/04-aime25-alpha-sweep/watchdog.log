@@ -1,0 +1,16 @@
+[873667:873667:20261209,211619.217493:WARNING crashpad_client_linux.cc:377] prctl: Invalid argument (22)
+[873668:873668:20261209,211619.217777:WARNING crashpad_client_linux.cc:432] prctl: 无效的参数 (22)
+[873668:873668:20261209,211619.223771:ERROR socket.cc:93] sendmsg: Broken pipe (32)
+ERROR: ld.so: object '/root/.trae-cn-server/bin/stable-dce498ce06253fb6bdaf87f28f1cf7948d61e86f-debian10/modules/sandbox/sbox.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+2026-12-09 13:16:19 healthy: 调度器正常，长题可继续生成
+2026-12-09 14:30:36 transition: 调度器正在停服或加载权重
+2026-12-09 14:33:06 healthy: 调度器正常，长题可继续生成
+2026-12-09 15:52:55 transition: 调度器正在停服或加载权重
+2026-12-09 15:55:55 healthy: 调度器正常，长题可继续生成
+2026-12-09 17:32:17 transition: 调度器正在停服或加载权重
+2026-12-09 17:34:48 healthy: 调度器正常，长题可继续生成
+2026-12-09 19:25:43 transition: 调度器正在停服或加载权重
+2026-12-09 19:30:44 healthy: 调度器正常，长题可继续生成
+2026-12-09 20:36:59 transition: 调度器正在停服或加载权重
+2026-12-09 20:40:30 healthy: 调度器正常，长题可继续生成
+2026-12-09 22:01:18 complete: 六组已完成

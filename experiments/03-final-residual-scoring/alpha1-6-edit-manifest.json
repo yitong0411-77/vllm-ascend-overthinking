@@ -1,0 +1,99 @@
+{
+  "schema": "final-resid-v2-alpha-edit-batch-v1",
+  "service_started": false,
+  "selection": "/data01/yt/overthinking-runs/20261209-final-resid/neuron-selection-v2-columns/neuron-selection-final12.json",
+  "score": "/data01/yt/overthinking-runs/20261209-final-resid/rescored-final-resid.json",
+  "min_pairs": 0,
+  "variants": [
+    {
+      "alpha": 1,
+      "output": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha01",
+      "targets": 12,
+      "columns": 1072,
+      "affected_shards": [
+        "model-00040-of-00048.safetensors",
+        "model-00041-of-00048.safetensors",
+        "model-00042-of-00048.safetensors"
+      ],
+      "q_before_total": 460.0607690811157,
+      "q_after_total": 263.6210718154907,
+      "q_reduction_total": 196.439697265625,
+      "integrity_manifest": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha01/edit_integrity.json"
+    },
+    {
+      "alpha": 2,
+      "output": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha02",
+      "targets": 12,
+      "columns": 1072,
+      "affected_shards": [
+        "model-00040-of-00048.safetensors",
+        "model-00041-of-00048.safetensors",
+        "model-00042-of-00048.safetensors"
+      ],
+      "q_before_total": 460.0607690811157,
+      "q_after_total": -325.6824914216995,
+      "q_reduction_total": 785.7432605028152,
+      "integrity_manifest": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha02/edit_integrity.json"
+    },
+    {
+      "alpha": 3,
+      "output": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha03",
+      "targets": 12,
+      "columns": 1072,
+      "affected_shards": [
+        "model-00040-of-00048.safetensors",
+        "model-00041-of-00048.safetensors",
+        "model-00042-of-00048.safetensors"
+      ],
+      "q_before_total": 460.0607690811157,
+      "q_after_total": -1203.4153289794922,
+      "q_reduction_total": 1663.476098060608,
+      "integrity_manifest": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha03/edit_integrity.json"
+    },
+    {
+      "alpha": 4,
+      "output": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha04",
+      "targets": 12,
+      "columns": 1072,
+      "affected_shards": [
+        "model-00040-of-00048.safetensors",
+        "model-00041-of-00048.safetensors",
+        "model-00042-of-00048.safetensors"
+      ],
+      "q_before_total": 460.0607690811157,
+      "q_after_total": -2182.0595932006836,
+      "q_reduction_total": 2642.1203622817993,
+      "integrity_manifest": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha04/edit_integrity.json"
+    },
+    {
+      "alpha": 5,
+      "output": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha05",
+      "targets": 12,
+      "columns": 1072,
+      "affected_shards": [
+        "model-00040-of-00048.safetensors",
+        "model-00041-of-00048.safetensors",
+        "model-00042-of-00048.safetensors"
+      ],
+      "q_before_total": 460.0607690811157,
+      "q_after_total": -3195.6761627197266,
+      "q_reduction_total": 3655.7369318008423,
+      "integrity_manifest": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha05/edit_integrity.json"
+    },
+    {
+      "alpha": 6,
+      "output": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha06",
+      "targets": 12,
+      "columns": 1072,
+      "affected_shards": [
+        "model-00040-of-00048.safetensors",
+        "model-00041-of-00048.safetensors",
+        "model-00042-of-00048.safetensors"
+      ],
+      "q_before_total": 460.0607690811157,
+      "q_after_total": -4212.698257446289,
+      "q_reduction_total": 4672.759026527405,
+      "integrity_manifest": "/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha06/edit_integrity.json"
+    }
+  ]
+}

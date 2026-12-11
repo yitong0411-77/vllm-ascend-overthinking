@@ -1,0 +1,50 @@
+{
+  "arm": "w4a8",
+  "record_id": "recNAiPUKOulQbKVP",
+  "seed": 7003,
+  "dataset_sha256": "70f01cfd42ecabdeee1014d138703fa2db63b3c9fec4aa470f33cf2cb2a57054",
+  "checkpoint": "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119",
+  "service_epoch": "10f37fd7ac15b7f060e7680a2929f0801f6b49f983344a220e852991dc5e70cb",
+  "started_at": "2026-12-10T21:54:31+00:00",
+  "verified_at": "2026-12-10T21:54:33+00:00",
+  "duration_seconds": 2.24,
+  "request_sha256": "234e642504a86bf0e56c7698f8fc867d1b2e737df0358884eb5aa7d997702d68",
+  "request": {
+    "model": "dsv",
+    "seed": 7003,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 131072,
+    "n": 1,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve the following multiple-choice question. Choose one option (A, B, C, or D). The last non-empty line of your final response must be `Final answer: X`, where X is the letter of your chosen option.\n\nWhich of the following physical theories never requires regularization at high energies?\n\nA. Quantum Electrodynamics\nB. Classical Electrodynamics\nC. Superstring Theory\nD. Quantum Chromodynamics"
+      }
+    ]
+  },
+  "expected_answer": "C",
+  "response": {
+    "id": "chatcmpl-817fb5488f752cdb",
+    "model": "dsv",
+    "finish_reason": "stop",
+    "content": "Superstring theory is known to be ultraviolet finite and does not require regularization at high energies.\n\nFinal answer: C",
+    "reasoning": "We need answer MCQ. Need reason. \"Which physical theories never requires regularization at high energies?\" Options. Need choose one. Let's parse. Regularization at high energies = UV divergences. QED requires renormalization/regularization. QCD requires renormalization/regularization? Classical electrodynamics at high energies? Classical EM has issues at point charges (infinite self-energy) and high frequency? But \"never requires regularization at high energies\" among theories. Superstring theory is finite / UV finite, no renormalization needed, no regularization at high energies. So C. Need final only maybe brief. Ensure last line exactly Final answer: C. Could include concise.",
+    "usage": {
+      "prompt_tokens": 115,
+      "total_tokens": 277,
+      "completion_tokens": 162,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 138
+      }
+    }
+  },
+  "metrics": {
+    "completion_tokens": 162,
+    "answer": "C",
+    "correct": true,
+    "length_finish": false,
+    "unparseable": false
+  }
+}

@@ -1,0 +1,7 @@
+alpha,targets,columns,q_before_total,q_after_total,q_reduction,output
+1,12,1072,460.060769,263.621072,196.439697,/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha01
+2,12,1072,460.060769,-325.682491,785.743261,/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha02
+3,12,1072,460.060769,-1203.415329,1663.476098,/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha03
+4,12,1072,460.060769,-2182.059593,2642.120362,/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha04
+5,12,1072,460.060769,-3195.676163,3655.736932,/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha05
+6,12,1072,460.060769,-4212.698257,4672.759027,/data01/yt/overthinking-runs/20261209-final-resid/edited-v2-alpha06

@@ -1,0 +1,19 @@
+{
+  "updated_at": "2026-12-09T22:01:08+0000",
+  "pid": 446593,
+  "phase": "complete",
+  "active_group": "w4a8",
+  "checkpoint": "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119",
+  "completed_groups": [
+    "alpha3",
+    "alpha4",
+    "alpha5",
+    "alpha6",
+    "native",
+    "w4a8"
+  ],
+  "completed_requests": 90,
+  "total_requests": 90,
+  "service_pid": 3627893,
+  "report": "/data01/yt/overthinking-runs/20261209-final-resid-aime-sweep/REPORT.md"
+}

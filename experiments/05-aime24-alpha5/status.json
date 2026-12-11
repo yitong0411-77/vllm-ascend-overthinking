@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-12-10T09:51:17+00:00",
+  "updated_at": "2026-12-10T10:20:31+00:00",
+  "phase": "complete",
+  "active_group": null,
+  "completed": {
+    "w4a8": 90,
+    "alpha5": 90
+  },
+  "report": "/data01/yt/overthinking-runs/20261210-aime24-alpha5-32/REPORT.md",
+  "service_stopped": true
+}

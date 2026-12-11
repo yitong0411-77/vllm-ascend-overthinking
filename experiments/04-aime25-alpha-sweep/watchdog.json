@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-09T22:01:18+00:00",
+  "watchdog_pid": 873668,
+  "health": "complete",
+  "detail": "六组已完成",
+  "stage": "w4a8",
+  "scheduler_pid": 446593,
+  "service": {
+    "health": "ready",
+    "detail": "模型身份与 16 个引擎指标正常",
+    "pid": 3627893,
+    "model": "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119",
+    "running": 0,
+    "waiting": 0,
+    "tokens": 439277
+  },
+  "restart_attempts": 0,
+  "restart_limit": 3,
+  "last_retry_epoch": 0
+}

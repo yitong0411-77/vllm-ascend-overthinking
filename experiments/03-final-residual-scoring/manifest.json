@@ -1,0 +1,114 @@
+{
+  "schema": "ascend-final-resid-v1",
+  "model": "/data01/sa/DeepSeek-V4.1-Flash-1017-woa-wqb-half-w4a8-1119",
+  "terminal_width": 36,
+  "width": 5120,
+  "n_layers": 40,
+  "probes_sha256": "9ac33f35ad4315f8e2e0e74c2a28624fd83799b007ea4c5aa08ffa8f137f2e40",
+  "sequences": [
+    {
+      "pair_index": 0,
+      "kind": "valid",
+      "prompt_tokens": 178,
+      "tokens": 2720,
+      "tokens_sha256": "a32b4b95e81abc99c3dcfab18053afe46da1487e96d22b04bc930b4589ae38d0",
+      "spans": {
+        "terminal": [
+          2684,
+          2720
+        ]
+      }
+    },
+    {
+      "pair_index": 0,
+      "kind": "repeat",
+      "prompt_tokens": 178,
+      "tokens": 11491,
+      "tokens_sha256": "9518e616dfca19bdc60593968284728e7b13ed8ab2a1805a1abc70e9e562007a",
+      "spans": {
+        "terminal": [
+          11455,
+          11491
+        ]
+      }
+    },
+    {
+      "pair_index": 1,
+      "kind": "valid",
+      "prompt_tokens": 567,
+      "tokens": 5365,
+      "tokens_sha256": "0e9a25bd44acd1feae9417a0e4d2aae39449bb1eae380fa994d7334916b346eb",
+      "spans": {
+        "terminal": [
+          5329,
+          5365
+        ]
+      }
+    },
+    {
+      "pair_index": 1,
+      "kind": "repeat",
+      "prompt_tokens": 567,
+      "tokens": 15731,
+      "tokens_sha256": "2215642f5bacd35abd426875f4804596c58117ea8bc95c8fa8ca95fb7a5f8fb0",
+      "spans": {
+        "terminal": [
+          15695,
+          15731
+        ]
+      }
+    },
+    {
+      "pair_index": 2,
+      "kind": "valid",
+      "prompt_tokens": 134,
+      "tokens": 2902,
+      "tokens_sha256": "eacbc6c760576dfa646748e402eb3d0ba07ddb0a625506653e47c3c791cf5423",
+      "spans": {
+        "terminal": [
+          2866,
+          2902
+        ]
+      }
+    },
+    {
+      "pair_index": 2,
+      "kind": "repeat",
+      "prompt_tokens": 134,
+      "tokens": 5323,
+      "tokens_sha256": "f33bac6043837edc116329e5048af43914fc98f9475f18a25226595cd4aa4cdc",
+      "spans": {
+        "terminal": [
+          5287,
+          5323
+        ]
+      }
+    },
+    {
+      "pair_index": 3,
+      "kind": "valid",
+      "prompt_tokens": 134,
+      "tokens": 7897,
+      "tokens_sha256": "1eed7b4e716cff7fddd57e20443b6f2a3f13c0b6c8a256f1260cb92d1cd3d6ac",
+      "spans": {
+        "terminal": [
+          7861,
+          7897
+        ]
+      }
+    },
+    {
+      "pair_index": 3,
+      "kind": "repeat",
+      "prompt_tokens": 134,
+      "tokens": 18603,
+      "tokens_sha256": "3fa7eff0cea7fdf694a26243da9f4fb85de418dac540715f2c585b434d484690",
+      "spans": {
+        "terminal": [
+          18567,
+          18603
+        ]
+      }
+    }
+  ]
+}

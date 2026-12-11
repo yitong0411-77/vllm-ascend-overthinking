@@ -1,0 +1,10 @@
+[3793935:3793935:20261211,102407.659047:WARNING crashpad_client_linux.cc:377] prctl: Invalid argument (22)
+重写 model-00040-of-00048.safetensors:1 个目标
+  L37 E290: q 100.494 -> 83.572, 128 列, 字节保持校验通过
+重写 model-00041-of-00048.safetensors:1 个目标
+  L38 E383: q 68.469 -> 58.596, 80 列, 字节保持校验通过
+重写 model-00042-of-00048.safetensors:3 个目标
+  L39 E188: q 28.532 -> 11.999, 64 列, 字节保持校验通过
+  L39 E331: q 19.984 -> 15.874, 128 列, 字节保持校验通过
+  L39 E269: q 18.909 -> 16.640, 64 列, 字节保持校验通过
+完成 -> /data01/yt/overthinking-runs/20261211-postnorm-gpqa-alpha-sweep/weights/alpha1

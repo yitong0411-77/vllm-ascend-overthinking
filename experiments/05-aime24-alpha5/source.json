@@ -1,0 +1,11 @@
+{
+  "source": "https://huggingface.co/datasets/math-ai/aime24",
+  "source_parquet_sha256": "2602156eb2a0ab64393dc46617a3bfee3451ae3c985a7ea6ac2b55436e094a38",
+  "frozen_jsonl_sha256": "09b77615dabc7c50d99c954e688222418e9007c9ec38b3b438ce24b67750b919",
+  "rows": 30,
+  "cross_check": {
+    "source": "https://huggingface.co/datasets/AI-MO/aimo-validation-aime",
+    "parquet_sha256": "025484a99fea498e7d0c3b0ee42afcbec0176405c19c5dbf557b9f6ca6445675",
+    "question_and_answer_matches": 30
+  }
+}

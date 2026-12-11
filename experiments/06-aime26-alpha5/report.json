@@ -1,0 +1,36 @@
+{
+  "manifest_sha256": "a9d6e7eead363df0464edced1bef8d2e020ee68e2900fbc5b4e0c534ca6cc1f3",
+  "metrics": {
+    "w4a8": {
+      "samples": 90,
+      "correct": 89,
+      "accuracy": 0.9888888888888889,
+      "mean_tokens": 9578.177777777777,
+      "p50_tokens": 4141.5,
+      "p90_tokens": 22791.800000000003,
+      "p95_tokens": 34623.74999999997,
+      "length_finish": 0,
+      "fallback_answers": 0
+    },
+    "alpha5": {
+      "samples": 90,
+      "correct": 90,
+      "accuracy": 1.0,
+      "mean_tokens": 8470.177777777777,
+      "p50_tokens": 4319.0,
+      "p90_tokens": 18289.8,
+      "p95_tokens": 24749.79999999999,
+      "length_finish": 0,
+      "fallback_answers": 0
+    }
+  },
+  "paired": {
+    "mean_token_delta": -1108.0,
+    "mean_token_delta_percent": -11.567962358880605,
+    "alpha5_shorter": 49,
+    "alpha5_longer": 39,
+    "equal": 2,
+    "w4a8_wrong_to_alpha5_correct": 1,
+    "w4a8_correct_to_alpha5_wrong": 0
+  }
+}

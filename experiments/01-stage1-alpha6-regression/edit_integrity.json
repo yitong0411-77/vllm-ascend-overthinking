@@ -1,0 +1,45 @@
+{
+  "rewritten_shards": [
+    "model-00042-of-00048.safetensors"
+  ],
+  "symlinked_entries": 58,
+  "changed_tensors": {
+    "layers.39.ffn.experts.2.w2.scale": {
+      "changed_elements": 5656,
+      "total_elements": 368640,
+      "dtype": "torch.float8_e8m0fnu",
+      "shape": [
+        5120,
+        72
+      ]
+    },
+    "layers.39.ffn.experts.2.w2.weight": {
+      "changed_elements": 427455,
+      "total_elements": 5898240,
+      "dtype": "torch.int8",
+      "shape": [
+        5120,
+        1152
+      ]
+    },
+    "layers.39.ffn.experts.292.w2.scale": {
+      "changed_elements": 9845,
+      "total_elements": 368640,
+      "dtype": "torch.float8_e8m0fnu",
+      "shape": [
+        5120,
+        72
+      ]
+    },
+    "layers.39.ffn.experts.292.w2.weight": {
+      "changed_elements": 563540,
+      "total_elements": 5898240,
+      "dtype": "torch.int8",
+      "shape": [
+        5120,
+        1152
+      ]
+    }
+  },
+  "unexpected_changes": []
+}

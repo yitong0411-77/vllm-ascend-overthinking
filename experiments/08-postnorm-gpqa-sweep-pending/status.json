@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-12-11T02:28:38+00:00",
+  "updated_at": "2026-12-11T03:11:41+00:00",
+  "phase": "waiting_for_npus",
+  "active_group": null,
+  "workers": 64,
+  "seeds": [
+    7001,
+    7002,
+    7003
+  ],
+  "total_per_group": 594,
+  "completed": {
+    "w4a8": 594,
+    "alpha0p25": 0,
+    "alpha0p5": 0,
+    "alpha0p75": 0,
+    "alpha1": 0,
+    "alpha2": 0,
+    "alpha3": 0,
+    "alpha4": 0,
+    "alpha5": 0,
+    "alpha6": 0
+  },
+  "error": "NPU process 3852352 does not belong to this service"
+}
