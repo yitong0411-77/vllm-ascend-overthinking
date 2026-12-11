@@ -3,6 +3,7 @@
 
 import sys
 import json
+import inspect
 import tempfile
 from pathlib import Path
 
@@ -20,7 +21,10 @@ from ascend_a2_score import (  # noqa: E402
     paired_diff_loose,
     select_elbow_targets,
 )
+from ascend_final_resid_worker import FinalResidualCapture  # noqa: E402
+from measure_final_resid import SCHEMA as FINAL_RESID_SCHEMA  # noqa: E402
 from p50c_apply import select_neuron_columns  # noqa: E402
+from select_final12_neurons import select_columns  # noqa: E402
 
 
 def test_paired_diff_loose_matches_upstream_substitution():
@@ -143,6 +147,31 @@ def test_neuron_columns_reject_curve_without_elbow():
         assert "no significant positive elbow" in str(error)
     else:
         raise AssertionError("straight neuron curve should not select columns")
+
+
+def test_v2_neuron_columns_align_and_bound_cutoff():
+    values = [125.0 - 5.0 * index for index in range(18)]
+    values += [15.0 * (0.985**index) for index in range(1100)]
+    scores = torch.tensor(values)
+    permutation = torch.randperm(
+        len(scores), generator=torch.Generator().manual_seed(7)
+    )
+    shuffled = scores[permutation]
+    columns, diagnostics = select_columns(shuffled)
+    assert 64 <= len(columns) <= 128
+    assert len(columns) % 16 == 0
+    assert set(columns.tolist()) == set(
+        torch.topk(shuffled, len(columns)).indices.tolist()
+    )
+    assert diagnostics["method"]["transform"] == "log1p(score)"
+    assert diagnostics["method"]["min_segment"] == 8
+
+
+def test_final_residual_contract_is_pre_norm_v1():
+    source = inspect.getsource(FinalResidualCapture.install)
+    assert "register_forward_pre_hook" in source
+    assert "register_forward_hook" not in source
+    assert FINAL_RESID_SCHEMA == "ascend-final-resid-v1"
 
 
 def test_summary_and_a2_schema_conversion():

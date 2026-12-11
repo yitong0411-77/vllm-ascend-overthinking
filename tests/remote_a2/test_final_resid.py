@@ -108,9 +108,7 @@ def _synthetic_stats_and_final():
         "sequence_meta": [],
     }
     final = {
-        "schema": "ascend-final-resid-v2",
-        "capture_position": "after_final_rmsnorm",
-        "normalization": "final_rmsnorm_output",
+        "schema": "ascend-final-resid-v1",
         "terminal_width": 36, "width": WIDTH, "n_layers": N_LAYERS,
         "final_resid": final_resid,
         "manifest_sha256": "x", "sequence_meta": [],

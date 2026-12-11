@@ -44,14 +44,14 @@ echo "[$(date '+%F %T')] 使用 final RMSNorm 后置 hook 重采集"
 nsenter -t "$ANCHOR" -m -u -i -n bash -lc "
   source /usr/local/Ascend/cann-9.2.1/set_env.sh
   export TORCH_DEVICE_BACKEND_AUTOLOAD=0
-  exec $PY $TOOLS/measure_final_resid.py \
+  exec $PY $TOOLS/measure_postnorm_resid.py \
     --launch $LAUNCH --probes $PROBES --work $WORK \
     --dp 16 --dp-port 13325 --max-model-len 135000
 "
 
 echo "[$(date '+%F %T')] 对照 norm 前报告重打分"
 nsenter -t "$ANCHOR" -m -u -i -n env TORCH_DEVICE_BACKEND_AUTOLOAD=0 \
-  "$PY" "$TOOLS/rescore_final_resid.py" \
+  "$PY" "$TOOLS/rescore_postnorm_resid.py" \
   --stats "$STATS" \
   --final-resid "$WORK/final_resid.pt" \
   --checkpoint "$CKPT" \

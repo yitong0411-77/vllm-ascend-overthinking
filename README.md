@@ -46,6 +46,29 @@ figures/
   neuron-selection/ 神经元选列演进、排名和 postnorm 对比图
 ```
 
+## 已验证 Norm 前实现入口
+
+当前 final-resid v2 主线的必要实现位于：
+
+```text
+src/local_p50c/
+  build_aime25_probe_candidates.py  AIME25 每题 4 seeds 探针候选
+  launch_from_json.py               启动 vLLM 并加载指定权重
+  a2_edit_finalresid.py             alpha 扫描与 MXFP4 权重编辑
+src/remote_a2/
+  ascend_a2_measure.py              terminal-36 与专家 seg 激活采集
+  ascend_a2_score.py                专家 q 打分和多尺度拐点
+  ascend_probe_worker.py            Ascend 路由及 W2 hook
+  ascend_final_resid_worker.py      final RMSNorm 输入 pre-hook
+  measure_final_resid.py            Norm 前 final residual 采集(v1)
+  rescore_final_resid.py            Norm 前方向专家重打分
+  select_final12_neurons.py         12 专家内 v2 列选择
+```
+
+历史 Norm 后实现单独保留为 `ascend_postnorm_resid_worker.py`、
+`measure_postnorm_resid.py` 和 `rescore_postnorm_resid.py`，不得与上述
+Norm 前输入、排名和列清单混用。
+
 完整技术报告入口：
 [`docs/overthinking-p50c-technical-report/overthinking-p50c-technical-report.html`](docs/overthinking-p50c-technical-report/overthinking-p50c-technical-report.html)。
 报告使用仓库内 KaTeX、ECharts、字体、图表和分析工作簿，不依赖外部 CDN。
