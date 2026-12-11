@@ -38,6 +38,7 @@ PNG 适合 GitHub 直接预览，SVG 用于无损放大。
 - [AIME24 per-question output tokens, three seeds](../experiments/05-aime24-alpha5/aime2024-output-tokens-by-question-and-seed.svg)
 - [AIME25 per-question output tokens, three seeds](../experiments/04-aime25-alpha-sweep/aime2025-output-tokens-by-question-and-seed.svg)
 - [AIME26 per-question output tokens, three seeds](../experiments/06-aime26-alpha5/aime2026-output-tokens-by-question-and-seed.svg)
+- [GPQA Diamond per-question output tokens, three seeds](../experiments/07-gpqa-alpha5-64x3/gpqa-output-tokens-by-question-and-seed.svg)
 - [Pre/postnorm ranking](../experiments/03-final-residual-scoring/ranking_pre_vs_post_norm.svg)
 - [Pre/postnorm screenshot](../experiments/03-final-residual-scoring/screenshot-ranking-pre-vs-post-20261210.png)
 

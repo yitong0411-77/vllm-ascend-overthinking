@@ -21,4 +21,5 @@
 | Physics | 258 | 248 → 247 | +218.4 | -0.39 |
 | Biology | 57 | 49 → 51 | -1262.0 | +3.51 |
 
-[逐条配对 CSV](paired.csv) · [完整指标 JSON](report.json)
+[逐条配对 CSV](paired.csv) · [完整指标 JSON](report.json) ·
+[三 seed 逐题 token 图](gpqa-output-tokens-by-question-and-seed.svg)

@@ -90,6 +90,7 @@ final-resid v2 将拐点名单从 18 个收敛到 12 个，并剔除了完整配
 - 完整指标：`report.json`
 - 逐样本配对表：`paired.csv`
 - 原始响应：`collections/`
+- 分 seed 逐题 token 图：`gpqa-output-tokens-by-question-and-seed.{png,svg}`
 
 编辑后准确率增加 0.51 个百分点，但平均输出增加 1.74%。这说明 AIME 上的 token
 收益没有泛化到 GPQA。
