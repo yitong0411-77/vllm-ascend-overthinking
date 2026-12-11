@@ -35,6 +35,13 @@ PNG 适合 GitHub 直接预览，SVG 用于无损放大。
 ## Evaluation figures
 
 - [AIME25 alpha sweep](../experiments/04-aime25-alpha-sweep/aime-alpha-sweep-summary.svg)
+- [AIME24 per-question output tokens, three seeds](../experiments/05-aime24-alpha5/aime2024-output-tokens-by-question-and-seed.svg)
+- [AIME25 per-question output tokens, three seeds](../experiments/04-aime25-alpha-sweep/aime2025-output-tokens-by-question-and-seed.svg)
+- [AIME26 per-question output tokens, three seeds](../experiments/06-aime26-alpha5/aime2026-output-tokens-by-question-and-seed.svg)
 - [Pre/postnorm ranking](../experiments/03-final-residual-scoring/ranking_pre_vs_post_norm.svg)
 - [Pre/postnorm screenshot](../experiments/03-final-residual-scoring/screenshot-ranking-pre-vs-post-20261210.png)
 
+三张逐题 token 图均将 seed 7001/7002/7003 分面展示，不对 seed 求平均。图中比较未编辑
+W4A8 与 `alpha=5` 编辑权重，底层数值保存在对应实验目录的
+`aime-token-comparison-by-seed.csv`。绘图脚本为
+[`src/local_p50c/plot_aime_token_comparison.py`](../src/local_p50c/plot_aime_token_comparison.py)。

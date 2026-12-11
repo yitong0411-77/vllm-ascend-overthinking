@@ -54,6 +54,8 @@ final-resid v2 将拐点名单从 18 个收敛到 12 个，并剔除了完整配
 - 完整指标及逐题配对：`report.json`
 - 每次生成：`collections/<group>/question-<id>-seed-<seed>.json`
 - 可视化：`aime-alpha-sweep-summary.svg`
+- 分 seed 逐题 token 图：`aime2025-output-tokens-by-question-and-seed.{png,svg}`
+- 分 seed 逐题 token 数据：`aime-token-comparison-by-seed.csv`
 - 主运行日志：`sweep.log`
 
 `alpha=5` 在这组数据上为最佳剂量：90/90 正确，平均输出比未编辑 W4A8 少
@@ -66,11 +68,17 @@ final-resid v2 将拐点名单从 18 个收敛到 12 个，并剔除了完整配
 30 题、三个 seed，未编辑与 `alpha=5` 各 90 条。正确率均为 100%，但编辑后平均输出
 增加 589.6 tokens。该结果反驳“alpha=5 可稳定缩短所有 AIME 输出”。
 
+- 分 seed 逐题 token 图：`aime2024-output-tokens-by-question-and-seed.{png,svg}`
+- 分 seed 逐题 token 数据：`aime-token-comparison-by-seed.csv`
+
 ## 06 AIME 2026 alpha=5
 
 目录：`experiments/06-aime26-alpha5/`
 
 30 题、三个 seed。编辑后 `89/90 -> 90/90`，平均输出减少 1108.0 tokens。
+
+- 分 seed 逐题 token 图：`aime2026-output-tokens-by-question-and-seed.{png,svg}`
+- 分 seed 逐题 token 数据：`aime-token-comparison-by-seed.csv`
 
 ## 07 GPQA Diamond alpha=5
 
