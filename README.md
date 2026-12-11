@@ -33,9 +33,15 @@ tests/
 experiments/
   01-...08-...      按时间和方法演进排列的原始结果、报告与日志
 docs/
+  overthinking-p50c-experiment-summary.md
+                    Smart Benchmark v2.0 中的原始分析报告
   experiment-summary-original.md  实验过程长文记录
   EXPERIMENT_INDEX.md              每组实验的证据入口
+  FIGURES.md                       图表索引与版本说明
   PROVENANCE.md                    源代码来源与抽取说明
+figures/
+  probe-activation/  4 组探针的路由和专家激活图、数据、脚本与结论
+  neuron-selection/ 神经元选列演进、排名和 postnorm 对比图
 ```
 
 `experiments/00-badcase-selection/` 预留给历史 badcase 筛选证据。整理期间原始目录
@@ -76,3 +82,4 @@ NPU 采集和权重编辑需要完整 vLLM Ascend 运行环境、原始 checkpoi
 
 详细的纳入清单与结果入口见
 [`docs/EXPERIMENT_INDEX.md`](docs/EXPERIMENT_INDEX.md)。
+全部图表入口见 [`docs/FIGURES.md`](docs/FIGURES.md)。

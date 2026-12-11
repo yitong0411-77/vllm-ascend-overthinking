@@ -38,6 +38,7 @@
 - 排名对比：`ranking_pre_vs_post_norm.svg`
 - 采集日志：`pipeline.log`
 - alpha 1-6 编辑清单：`alpha1-6-edit-manifest.json`
+- 神经元曲线和图表演进：`../../figures/neuron-selection/`
 
 final-resid v2 将拐点名单从 18 个收敛到 12 个，并剔除了完整配对为 0/4 的弱证据目标。
 后续 postnorm 路线只保留 5 个专家，评测仍在进行。
@@ -98,4 +99,3 @@ final-resid v2 将拐点名单从 18 个收敛到 12 个，并剔除了完整配
 - 等待原因：`run.log`
 
 该目录没有正式结果，不能与已完成实验合并统计。
-

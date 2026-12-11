@@ -1,0 +1,277 @@
+{
+  "schema": "neuron-selection-proposal-v2",
+  "source_full_curves": "/data01/yt/overthinking-runs/20261209-final-resid/neuron-selection-full12/neuron-selection-final12.json",
+  "windows": [
+    96,
+    128,
+    160,
+    192,
+    256
+  ],
+  "rule": {
+    "transform": "log1p(score)",
+    "stable_elbow": "median breakpoint across windows",
+    "unstable_if_spread_gt": 16,
+    "buffer": "2x stable elbow",
+    "rounding": "round up to 16",
+    "bounds": [
+      64,
+      128
+    ],
+    "unstable_behavior": "use upper bound 128"
+  },
+  "experts": [
+    {
+      "label": "L37/E290",
+      "layer": 37,
+      "expert": 290,
+      "q": 100.49409484863281,
+      "positive_neurons": 1177,
+      "raw_elbow": 35,
+      "cumulative_knee": 364,
+      "log1p_elbows": [
+        8,
+        10,
+        40,
+        42,
+        46
+      ],
+      "median_log1p_elbow": 40,
+      "breakpoint_spread": 38,
+      "proposed_columns": 128,
+      "positive_share_at_proposal": 0.46427177063979314,
+      "plot": "L37_E290_full_curve.svg"
+    },
+    {
+      "label": "L38/E383",
+      "layer": 38,
+      "expert": 383,
+      "q": 68.46939086914062,
+      "positive_neurons": 1197,
+      "raw_elbow": 36,
+      "cumulative_knee": 347,
+      "log1p_elbows": [
+        31,
+        33,
+        34,
+        36,
+        41
+      ],
+      "median_log1p_elbow": 34,
+      "breakpoint_spread": 10,
+      "proposed_columns": 80,
+      "positive_share_at_proposal": 0.3769595865171748,
+      "plot": "L38_E383_full_curve.svg"
+    },
+    {
+      "label": "L39/E331",
+      "layer": 39,
+      "expert": 331,
+      "q": 42.83844757080078,
+      "positive_neurons": 1205,
+      "raw_elbow": 16,
+      "cumulative_knee": 97,
+      "log1p_elbows": [
+        10,
+        17,
+        48,
+        54,
+        58
+      ],
+      "median_log1p_elbow": 48,
+      "breakpoint_spread": 48,
+      "proposed_columns": 128,
+      "positive_share_at_proposal": 0.9448570138618892,
+      "plot": "L39_E331_full_curve.svg"
+    },
+    {
+      "label": "L39/E269",
+      "layer": 39,
+      "expert": 269,
+      "q": 39.658363342285156,
+      "positive_neurons": 1370,
+      "raw_elbow": 12,
+      "cumulative_knee": 278,
+      "log1p_elbows": [
+        14,
+        15,
+        15,
+        16,
+        17
+      ],
+      "median_log1p_elbow": 15,
+      "breakpoint_spread": 3,
+      "proposed_columns": 64,
+      "positive_share_at_proposal": 0.5867654890516023,
+      "plot": "L39_E269_full_curve.svg"
+    },
+    {
+      "label": "L39/E019",
+      "layer": 39,
+      "expert": 19,
+      "q": 36.658138275146484,
+      "positive_neurons": 1161,
+      "raw_elbow": 28,
+      "cumulative_knee": 111,
+      "log1p_elbows": [
+        20,
+        31,
+        43,
+        49,
+        58
+      ],
+      "median_log1p_elbow": 43,
+      "breakpoint_spread": 38,
+      "proposed_columns": 128,
+      "positive_share_at_proposal": 0.9574765259822017,
+      "plot": "L39_E019_full_curve.svg"
+    },
+    {
+      "label": "L39/E119",
+      "layer": 39,
+      "expert": 119,
+      "q": 36.308162689208984,
+      "positive_neurons": 1259,
+      "raw_elbow": 21,
+      "cumulative_knee": 115,
+      "log1p_elbows": [
+        22,
+        25,
+        27,
+        29,
+        32
+      ],
+      "median_log1p_elbow": 27,
+      "breakpoint_spread": 10,
+      "proposed_columns": 64,
+      "positive_share_at_proposal": 0.8586320582628466,
+      "plot": "L39_E119_full_curve.svg"
+    },
+    {
+      "label": "L39/E188",
+      "layer": 39,
+      "expert": 188,
+      "q": 35.287353515625,
+      "positive_neurons": 1157,
+      "raw_elbow": 43,
+      "cumulative_knee": 182,
+      "log1p_elbows": [
+        10,
+        40,
+        44,
+        49,
+        66
+      ],
+      "median_log1p_elbow": 44,
+      "breakpoint_spread": 56,
+      "proposed_columns": 128,
+      "positive_share_at_proposal": 0.8936044343034997,
+      "plot": "L39_E188_full_curve.svg"
+    },
+    {
+      "label": "L39/E327",
+      "layer": 39,
+      "expert": 327,
+      "q": 25.48691177368164,
+      "positive_neurons": 1173,
+      "raw_elbow": 5,
+      "cumulative_knee": 81,
+      "log1p_elbows": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "median_log1p_elbow": 8,
+      "breakpoint_spread": 0,
+      "proposed_columns": 64,
+      "positive_share_at_proposal": 0.8918660373649361,
+      "plot": "L39_E327_full_curve.svg"
+    },
+    {
+      "label": "L39/E012",
+      "layer": 39,
+      "expert": 12,
+      "q": 21.632144927978516,
+      "positive_neurons": 1242,
+      "raw_elbow": 5,
+      "cumulative_knee": 219,
+      "log1p_elbows": [
+        8,
+        8,
+        8,
+        8,
+        10
+      ],
+      "median_log1p_elbow": 8,
+      "breakpoint_spread": 2,
+      "proposed_columns": 64,
+      "positive_share_at_proposal": 0.5898947471137234,
+      "plot": "L39_E012_full_curve.svg"
+    },
+    {
+      "label": "L39/E103",
+      "layer": 39,
+      "expert": 103,
+      "q": 21.38329315185547,
+      "positive_neurons": 1179,
+      "raw_elbow": 36,
+      "cumulative_knee": 102,
+      "log1p_elbows": [
+        35,
+        39,
+        44,
+        47,
+        51
+      ],
+      "median_log1p_elbow": 44,
+      "breakpoint_spread": 16,
+      "proposed_columns": 96,
+      "positive_share_at_proposal": 0.9573198709988494,
+      "plot": "L39_E103_full_curve.svg"
+    },
+    {
+      "label": "L39/E042",
+      "layer": 39,
+      "expert": 42,
+      "q": 16.609390258789062,
+      "positive_neurons": 1263,
+      "raw_elbow": 6,
+      "cumulative_knee": 86,
+      "log1p_elbows": [
+        9,
+        9,
+        9,
+        10,
+        10
+      ],
+      "median_log1p_elbow": 9,
+      "breakpoint_spread": 1,
+      "proposed_columns": 64,
+      "positive_share_at_proposal": 0.8606212548045137,
+      "plot": "L39_E042_full_curve.svg"
+    },
+    {
+      "label": "L39/E351",
+      "layer": 39,
+      "expert": 351,
+      "q": 15.235077857971191,
+      "positive_neurons": 1323,
+      "raw_elbow": 9,
+      "cumulative_knee": 287,
+      "log1p_elbows": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "median_log1p_elbow": 11,
+      "breakpoint_spread": 4,
+      "proposed_columns": 64,
+      "positive_share_at_proposal": 0.48864978647259105,
+      "plot": "L39_E351_full_curve.svg"
+    }
+  ]
+}

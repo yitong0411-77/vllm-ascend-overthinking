@@ -1,0 +1,40 @@
+{
+  "source_report": "/data01/yt/overthinking-runs/20261209-final-resid/rescored-final-resid.json",
+  "rank_points": 64,
+  "knee_rank": 12,
+  "original_top12": [
+    "L39/E019",
+    "L37/E290",
+    "L39/E331",
+    "L39/E269",
+    "L39/E119",
+    "L38/E383",
+    "L39/E327",
+    "L39/E103",
+    "L39/E351",
+    "L39/E012",
+    "L39/E083",
+    "L39/E042"
+  ],
+  "corrected_top12": [
+    "L37/E290",
+    "L38/E383",
+    "L39/E331",
+    "L39/E269",
+    "L39/E019",
+    "L39/E119",
+    "L39/E188",
+    "L39/E327",
+    "L39/E012",
+    "L39/E103",
+    "L39/E042",
+    "L39/E351"
+  ],
+  "intersection": 11,
+  "original_only": [
+    "L39/E083"
+  ],
+  "corrected_only": [
+    "L39/E188"
+  ]
+}

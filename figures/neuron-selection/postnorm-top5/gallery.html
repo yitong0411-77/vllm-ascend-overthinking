@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>Postnorm top5 neuron comparison</title><style>
+body{margin:24px;background:#f7f7f8;color:#171717;font-family:system-ui,sans-serif}
+h1{font-size:22px}p{color:#52525b}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px}h2{font-size:16px;margin:0 0 4px}
+article p{font-size:13px;margin:0 0 8px}img{display:block;width:100%;height:auto}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}</style>
+<h1>Norm 后 Top5 专家神经元 v2 重选</h1>
+<p>灰色为 norm 前，绿色为 norm 后；曲线显示前 256 个正贡献神经元。</p>
+<main class="grid"><article><h2>L37/E290</h2>
+<p>q 100.494 → 100.494 · columns 128 → 128 · Jaccard 1.000</p>
+<img src="L37_E290_pre_vs_post.svg" alt="L37/E290 norm 前后神经元贡献曲线"></article><article><h2>L38/E383</h2>
+<p>q 68.469 → 68.469 · columns 80 → 80 · Jaccard 1.000</p>
+<img src="L38_E383_pre_vs_post.svg" alt="L38/E383 norm 前后神经元贡献曲线"></article><article><h2>L39/E188</h2>
+<p>q 35.287 → 28.532 · columns 128 → 64 · Jaccard 0.433</p>
+<img src="L39_E188_pre_vs_post.svg" alt="L39/E188 norm 前后神经元贡献曲线"></article><article><h2>L39/E331</h2>
+<p>q 42.838 → 19.984 · columns 128 → 128 · Jaccard 0.741</p>
+<img src="L39_E331_pre_vs_post.svg" alt="L39/E331 norm 前后神经元贡献曲线"></article><article><h2>L39/E269</h2>
+<p>q 39.658 → 18.909 · columns 64 → 64 · Jaccard 0.662</p>
+<img src="L39_E269_pre_vs_post.svg" alt="L39/E269 norm 前后神经元贡献曲线"></article></main></html>

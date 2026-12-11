@@ -1,0 +1,330 @@
+{
+  "pair_index": 1,
+  "layers": [
+    37,
+    38,
+    39
+  ],
+  "valid_generated_tokens": 4798,
+  "repeat_generated_tokens": 15164,
+  "top10_by_layer": {
+    "37": {
+      "valid": [
+        {
+          "expert": 225,
+          "route_share_pct": 8.694594970126442,
+          "hits": 2503
+        },
+        {
+          "expert": 181,
+          "route_share_pct": 8.166597193274976,
+          "hits": 2351
+        },
+        {
+          "expert": 223,
+          "route_share_pct": 6.547867166875086,
+          "hits": 1885
+        },
+        {
+          "expert": 287,
+          "route_share_pct": 5.495345282756705,
+          "hits": 1582
+        },
+        {
+          "expert": 323,
+          "route_share_pct": 4.936084479644296,
+          "hits": 1421
+        },
+        {
+          "expert": 311,
+          "route_share_pct": 2.1224121161595106,
+          "hits": 611
+        },
+        {
+          "expert": 285,
+          "route_share_pct": 2.0911490898985687,
+          "hits": 602
+        },
+        {
+          "expert": 219,
+          "route_share_pct": 2.039044046130332,
+          "hits": 587
+        },
+        {
+          "expert": 90,
+          "route_share_pct": 2.00778101986939,
+          "hits": 578
+        },
+        {
+          "expert": 327,
+          "route_share_pct": 1.7298874531054604,
+          "hits": 498
+        }
+      ],
+      "repeat": [
+        {
+          "expert": 225,
+          "route_share_pct": 8.856502242152468,
+          "hits": 8058
+        },
+        {
+          "expert": 181,
+          "route_share_pct": 7.994812274685659,
+          "hits": 7274
+        },
+        {
+          "expert": 223,
+          "route_share_pct": 6.411017321726897,
+          "hits": 5833
+        },
+        {
+          "expert": 287,
+          "route_share_pct": 5.137166974413083,
+          "hits": 4674
+        },
+        {
+          "expert": 323,
+          "route_share_pct": 4.505187725314341,
+          "hits": 4099
+        },
+        {
+          "expert": 311,
+          "route_share_pct": 2.570781675899059,
+          "hits": 2339
+        },
+        {
+          "expert": 327,
+          "route_share_pct": 2.2509452211377825,
+          "hits": 2048
+        },
+        {
+          "expert": 285,
+          "route_share_pct": 1.77723555790029,
+          "hits": 1617
+        },
+        {
+          "expert": 219,
+          "route_share_pct": 1.7574518596676338,
+          "hits": 1599
+        },
+        {
+          "expert": 214,
+          "route_share_pct": 1.524443858260793,
+          "hits": 1387
+        }
+      ]
+    },
+    "38": {
+      "valid": [
+        {
+          "expert": 21,
+          "route_share_pct": 4.970821175489788,
+          "hits": 1431
+        },
+        {
+          "expert": 321,
+          "route_share_pct": 4.696401278310407,
+          "hits": 1352
+        },
+        {
+          "expert": 147,
+          "route_share_pct": 4.595664860358482,
+          "hits": 1323
+        },
+        {
+          "expert": 272,
+          "route_share_pct": 4.217034875642629,
+          "hits": 1214
+        },
+        {
+          "expert": 152,
+          "route_share_pct": 3.4389328887036266,
+          "hits": 990
+        },
+        {
+          "expert": 339,
+          "route_share_pct": 3.2999861053216617,
+          "hits": 950
+        },
+        {
+          "expert": 31,
+          "route_share_pct": 2.7615673197165487,
+          "hits": 795
+        },
+        {
+          "expert": 150,
+          "route_share_pct": 2.546199805474503,
+          "hits": 733
+        },
+        {
+          "expert": 305,
+          "route_share_pct": 2.4246213700152843,
+          "hits": 698
+        },
+        {
+          "expert": 35,
+          "route_share_pct": 2.355147978324302,
+          "hits": 678
+        }
+      ],
+      "repeat": [
+        {
+          "expert": 21,
+          "route_share_pct": 5.1503561065681875,
+          "hits": 4686
+        },
+        {
+          "expert": 147,
+          "route_share_pct": 4.655763650751781,
+          "hits": 4236
+        },
+        {
+          "expert": 321,
+          "route_share_pct": 3.887496702716961,
+          "hits": 3537
+        },
+        {
+          "expert": 272,
+          "route_share_pct": 3.6500923239250858,
+          "hits": 3321
+        },
+        {
+          "expert": 339,
+          "route_share_pct": 2.871933526773938,
+          "hits": 2613
+        },
+        {
+          "expert": 31,
+          "route_share_pct": 2.844456168117471,
+          "hits": 2588
+        },
+        {
+          "expert": 152,
+          "route_share_pct": 2.6664028840235643,
+          "hits": 2426
+        },
+        {
+          "expert": 150,
+          "route_share_pct": 2.505935109469797,
+          "hits": 2280
+        },
+        {
+          "expert": 35,
+          "route_share_pct": 2.4487822034643454,
+          "hits": 2228
+        },
+        {
+          "expert": 14,
+          "route_share_pct": 2.19489140947859,
+          "hits": 1997
+        }
+      ]
+    },
+    "39": {
+      "valid": [
+        {
+          "expert": 212,
+          "route_share_pct": 6.905655134083647,
+          "hits": 1988
+        },
+        {
+          "expert": 189,
+          "route_share_pct": 4.807558705015979,
+          "hits": 1384
+        },
+        {
+          "expert": 31,
+          "route_share_pct": 3.821036543004029,
+          "hits": 1100
+        },
+        {
+          "expert": 374,
+          "route_share_pct": 3.508406280394609,
+          "hits": 1010
+        },
+        {
+          "expert": 176,
+          "route_share_pct": 3.195776017785188,
+          "hits": 920
+        },
+        {
+          "expert": 54,
+          "route_share_pct": 3.1124079477560094,
+          "hits": 896
+        },
+        {
+          "expert": 152,
+          "route_share_pct": 2.2822009170487703,
+          "hits": 657
+        },
+        {
+          "expert": 78,
+          "route_share_pct": 2.278727247464221,
+          "hits": 656
+        },
+        {
+          "expert": 307,
+          "route_share_pct": 2.098096429067667,
+          "hits": 604
+        },
+        {
+          "expert": 336,
+          "route_share_pct": 2.0876754203140195,
+          "hits": 601
+        }
+      ],
+      "repeat": [
+        {
+          "expert": 212,
+          "route_share_pct": 6.680295436560274,
+          "hits": 6078
+        },
+        {
+          "expert": 189,
+          "route_share_pct": 4.211729534863273,
+          "hits": 3832
+        },
+        {
+          "expert": 31,
+          "route_share_pct": 3.4599490020223334,
+          "hits": 3148
+        },
+        {
+          "expert": 374,
+          "route_share_pct": 3.424777982942056,
+          "hits": 3116
+        },
+        {
+          "expert": 176,
+          "route_share_pct": 3.341246812626396,
+          "hits": 3040
+        },
+        {
+          "expert": 54,
+          "route_share_pct": 3.0895542073331574,
+          "hits": 2811
+        },
+        {
+          "expert": 152,
+          "route_share_pct": 2.515826958586125,
+          "hits": 2289
+        },
+        {
+          "expert": 160,
+          "route_share_pct": 1.9431988041853512,
+          "hits": 1768
+        },
+        {
+          "expert": 307,
+          "route_share_pct": 1.8365866525982588,
+          "hits": 1671
+        },
+        {
+          "expert": 87,
+          "route_share_pct": 1.7343708783962015,
+          "hits": 1578
+        }
+      ]
+    }
+  }
+}

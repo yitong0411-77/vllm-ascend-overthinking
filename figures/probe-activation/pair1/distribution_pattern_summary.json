@@ -1,0 +1,132 @@
+{
+  "pair_index": 1,
+  "valid_generated_tokens": 4798,
+  "repeat_generated_tokens": 15164,
+  "repeat_over_valid_length_ratio": 3.1604835348061693,
+  "mean_effective_experts": {
+    "valid": 68.63167307078348,
+    "repeat": 76.8089005429293
+  },
+  "mean_experts_for_90pct_mass": {
+    "valid": 87.225,
+    "repeat": 97.1
+  },
+  "mean_top10_route_share": {
+    "valid": 0.4876684729748506,
+    "repeat": 0.45784506067000785
+  },
+  "largest_js_layers": [
+    {
+      "layer": 16,
+      "js_divergence_bits": 0.02785344071577958,
+      "total_variation_distance": 0.11773254444840162
+    },
+    {
+      "layer": 18,
+      "js_divergence_bits": 0.027823206978026517,
+      "total_variation_distance": 0.11669580389144088
+    },
+    {
+      "layer": 14,
+      "js_divergence_bits": 0.02696815521997685,
+      "total_variation_distance": 0.12360140129901864
+    },
+    {
+      "layer": 7,
+      "js_divergence_bits": 0.024929674080630605,
+      "total_variation_distance": 0.1213209431726715
+    },
+    {
+      "layer": 12,
+      "js_divergence_bits": 0.024861832497920733,
+      "total_variation_distance": 0.11951928517945815
+    },
+    {
+      "layer": 17,
+      "js_divergence_bits": 0.02437324752439015,
+      "total_variation_distance": 0.12030292707837503
+    },
+    {
+      "layer": 11,
+      "js_divergence_bits": 0.022414025250562054,
+      "total_variation_distance": 0.10626146764528306
+    },
+    {
+      "layer": 24,
+      "js_divergence_bits": 0.022392299809218894,
+      "total_variation_distance": 0.10720814569011891
+    },
+    {
+      "layer": 10,
+      "js_divergence_bits": 0.02226671760836883,
+      "total_variation_distance": 0.10056907064393864
+    },
+    {
+      "layer": 21,
+      "js_divergence_bits": 0.020808242581445424,
+      "total_variation_distance": 0.11289630483289606
+    }
+  ],
+  "largest_effective_expert_changes": [
+    {
+      "layer": 1,
+      "valid": 150.5745614829779,
+      "repeat": 168.54967574860095,
+      "repeat_minus_valid": 17.975114265623034
+    },
+    {
+      "layer": 13,
+      "valid": 77.98651895957711,
+      "repeat": 92.16691426192433,
+      "repeat_minus_valid": 14.180395302347222
+    },
+    {
+      "layer": 2,
+      "valid": 44.00929336209668,
+      "repeat": 57.98453681512849,
+      "repeat_minus_valid": 13.975243453031815
+    },
+    {
+      "layer": 12,
+      "valid": 61.768108088866605,
+      "repeat": 75.04807015459583,
+      "repeat_minus_valid": 13.27996206572923
+    },
+    {
+      "layer": 4,
+      "valid": 73.82502441027601,
+      "repeat": 86.35056177586394,
+      "repeat_minus_valid": 12.525537365587923
+    },
+    {
+      "layer": 27,
+      "valid": 71.38783906108881,
+      "repeat": 83.90903245739348,
+      "repeat_minus_valid": 12.521193396304668
+    },
+    {
+      "layer": 7,
+      "valid": 45.34001769704557,
+      "repeat": 57.16873229009659,
+      "repeat_minus_valid": 11.828714593051025
+    },
+    {
+      "layer": 5,
+      "valid": 63.42347041520958,
+      "repeat": 75.0416438709136,
+      "repeat_minus_valid": 11.618173455704024
+    },
+    {
+      "layer": 16,
+      "valid": 43.62081995044881,
+      "repeat": 54.98668290484862,
+      "repeat_minus_valid": 11.365862954399809
+    },
+    {
+      "layer": 17,
+      "valid": 51.86584407395971,
+      "repeat": 62.67403577525288,
+      "repeat_minus_valid": 10.808191701293175
+    }
+  ]
+}
