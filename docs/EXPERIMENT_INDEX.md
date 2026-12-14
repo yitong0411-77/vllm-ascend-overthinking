@@ -70,16 +70,6 @@ final-resid v2 将拐点名单从 18 个收敛到 12 个，并剔除了完整配
 `alpha=5` 在这组数据上为最佳剂量：90/90 正确，平均输出比未编辑 W4A8 少
 601.9 tokens。`alpha=6` 重新变长，说明剂量响应并不单调。
 
-## 05 AIME 2024 alpha=5
-
-目录：`experiments/05-aime24-alpha5/`
-
-30 题、三个 seed，未编辑与 `alpha=5` 各 90 条。正确率均为 100%，但编辑后平均输出
-增加 589.6 tokens。该结果反驳“alpha=5 可稳定缩短所有 AIME 输出”。
-
-- 分 seed 逐题 token 图：`aime2024-output-tokens-by-question-and-seed.{png,svg}`
-- 分 seed 逐题 token 数据：`aime-token-comparison-by-seed.csv`
-
 ## 06 AIME 2026 alpha=5
 
 目录：`experiments/06-aime26-alpha5/`
