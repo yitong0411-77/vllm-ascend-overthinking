@@ -4,7 +4,7 @@
 |---|---|
 | 文档版本 | V1.0 |
 | 文档日期 | 2026-12-15 |
-| 对应代码 | `vllm-ascend-overthinking` commit `97e62e1`（`main`） |
+| 对应代码 | `vllm-ascend-overthinking` `main`（文档随提交更新） |
 | 适用范围 | `src/local_p50c/`、`src/remote_a2/`、`tests/`、`experiments/` |
 | 读者 | 算法/系统工程师、测试工程师、NPU 平台运维、评审人 |
 | 上游文档 | `README.md`、`docs/EXPERIMENT_INDEX.md`、`docs/overthinking-p50c-technical-report/`、`src/local_p50c/probe_design.md`、`docs/PROVENANCE.md` |
@@ -331,7 +331,7 @@ vllm serve <model> --host 127.0.0.1 --port 9000 --served-model-name dsv
 3. `choose_action` 状态机（见 §4.4）。
 4. `recover`：`resume`（重启调度器）/ `replace`（`stop_worker` → `stop_service` 对进程组 `SIGTERM` 并等 45 s → `clear_orphans` 只清理 `VLLM::EngineCore/Worker/DPCoordinator/resource_tracker` 命令前缀的孤儿 → 重新拉起服务）。
 5. `publish` 写 `status.json`；`watchdog.pause` 文件存在则一切动作暂停（供人工介入或并行任务协调）。
-6. 单文件锁 `run.lock` / `service.lock`（`fcntl`）防双实例。
+6. 单文件锁 `run.lock`（`fcntl.flock`）防调度器双实例。
 
 **请求级身份保护**（`collect_one`）：发请求**前后**各校验一次 `live_identity`，不一致 → `Conflict`，已收到的响应写入 `quarantine/` 而非结果目录；prompt token 数与 tokenizer 预算不一致 → `Conflict`；网络/5xx 退避重试 3 次；已有结果文件拒绝覆盖。
 
@@ -491,7 +491,7 @@ def freeze_data(run, aime_dir) ;  def report(run, manifest, rows, results)
 | `manifest.json`（采集） | JSON，`schema=ascend-a2-expert-seg-v1`，`version=2` | `checkpoint_index_sha256`、`checkpoint_shards_size_and_mtime_ns`、`launch_sha256`、`probes_sha256`、`revisions`、`dimensions`、`sequences[].tokens_sha256/spans` | SC-03 → 所有下游 |
 | `probe_stats.pt` | torch，`schema=ascend-a2-expert-seg-v1` | `n_i[8]`、`n_prefix`、`ffn_in[seq][layer]`、`ffn_out[seq][layer]`（各 `(5120,)`）、`w2[seq][layer][expert]["seg"]`（`(2304,)`）、`sequence_meta`、`manifest_sha256` | SC-03 → SC-05/06/07/08 |
 | `capture-evidence.json` | JSON | `sequence_evidence[].{owner,chunks,dispatch,schemes,w2_hits}`、`expert_candidates_by_minimum_pair_count` | SC-03 → 审计 |
-| `final_resid.pt` | torch，`schema=ascend-final-resid-v1` | `final_resid[8]`（`(5120,)`）、`owner_ranks`、`terminal_width=36`、`capture_position`、`manifest_sha256` | SC-04 → SC-05/06/07/08 |
+| `final_resid.pt` | torch，`schema=ascend-final-resid-v1` | `final_resid[8]`（`(5120,)`）、`owner_ranks`、`terminal_width=36`、`manifest_sha256`（v2 postnorm 产物另含 `capture_position`） | SC-04 → SC-05/06/07/08 |
 | `score.json` / `score-elbow.json` | JSON | `identity`、`selection_diagnostics`、`selection[]`、`top_ranked[:64]`、`targets[]`（每项 `layer/key/name/q/m/coverage`） | SC-05 → SC-06 |
 | `rescored-final-resid.json` | JSON | `identity`（4 个哈希）、`direction_rule`、`elbow`、`selection`、可选 `baseline_comparison` | SC-05 → SC-06 |
 | `neuron-selection-*.json` | JSON，`schema=final-resid-neuron-selection-v2` | `experts[].{layer,expert,q,q_recomputed,direction,coverage,selection.{cutoff_rank,selected_columns,selected_positive_share,log1p_elbows,breakpoint_spread}}` | SC-06 → SC-07/08 |
@@ -1053,8 +1053,8 @@ T2 → T3 的硬门禁在 `ascend_a2_measure.main()` 中实现：`prior["pair_in
 | | `test_w4a4_end_to_end` | MXFP4 假 checkpoint 同上 |
 | | `test_schema_v2_candidate_edit` | schema v2 候选编辑路径 |
 | `test_window_experiment.py` | `test_anchor_lookup_and_token_mapping` | `locate` 第 n 次出现、`char_to_token` 边界 |
-| | `test_window_families_and_matched_position` | terminal/event/matched_position 三族 span 构造与裁剪报错 |
-| | `test_span_validation_union_and_overlap` | `validate_spans` 越界/非法类型；`merge_spans` 合并重叠 |
+| | `test_window_families_and_matched_position` | terminal/event/matched_position 三族 span 的精确 token 区间 |
+| | `test_span_validation_union_and_overlap` | `validate_spans` 对合法输入归一化为元组；`merge_spans` 合并重叠区间（越界/非法类型分支**未测**，见 §5.7） |
 | | `test_alltoall_inverse_mapping` | `output_to_input_rows` 双射校验 |
 | | `test_offline_closed_form_and_pareto` | `closed_form_q` 与直接计算一致；`pareto_front` 正确 |
 | | `test_summary_overlap_cross_chunk_and_fanout` | `ascend_measure.summarize` 跨 chunk 累加与 fanout 校验 |
@@ -1132,6 +1132,7 @@ A/B 可比性前置校验：两侧 `manifest.json` 的 `served_model/dataset_sha
 | `Capture.map_allgather/map_alltoall/map_mc2` 与 `grouped_rows` 无 CPU 单测（依赖 vLLM-Ascend 内部类型） | 路由恢复逻辑改动只能靠 NPU smoke 发现 | 用假 `dispatcher/output` 对象 + 固定张量做纯函数级测试，固定 `indices/counts` 的期望值 |
 | `ascend_final_resid_worker` 的 `norm_pre` 切片逻辑无单测（只测了 `owner_terminal_mean`） | 分块边界上 terminal 窗口漏采 | 合成 `hidden/batch` 张量验证 `lo/stop` 切片 |
 | `mxfp4_encode` 的字节保持分支（`col_mask` 命中块尺度取 max）只在端到端里间接覆盖 | 尺度漂移回归不可见 | 增加"原尺度更大时保留原尺度字节"的直接断言 |
+| `build_window_anchors.validate_spans` 的越界 / 非法类型分支无单测 | 非法 span 校验回归不可见 | 补 `assertRaises(ValueError)` 用例 |
 | `validate_edit_aime.compare` 的 `gates` 合取逻辑无单测 | 门禁被误改 | 用两组合成 collection 驱动 `compare` |
 | `launch_from_json` 无测试 | argv 校验回归 | 10 行级别单测（mock `execvpe`） |
 | `test_a2_edit.py` 未被 pytest 收集 | CI 漏跑 | 改为 `test_*` 函数或 `pytest.ini` 加 `python_functions = main` 不合适——建议重构成 5 个 `test_` 函数 |
@@ -1150,7 +1151,7 @@ A/B 可比性前置校验：两侧 `manifest.json` 的 `served_model/dataset_sha
 | 服务"前端在、引擎半死" | `inspect_service` 区分 `degraded`（进程在但指标不可读）与 `ready`；`assert_npu_owned` 要求 worker 进程存在 | `run_gpqa_eval` |
 | 中断丢失进度 | 逐题/逐序列落盘：`question-*.json`、`sequence-NN.pt`、`probes.json.partial`、`score.json.partial`；重跑校验 identity 后跳过 | 各脚本 `load_records` / 检查点逻辑 |
 | 写文件半途崩溃 | 全部 `*.tmp` + `replace`（`atomic_save`、`write_json`、`replace`） | 全仓库统一模式 |
-| 双实例并发写 | `fcntl` 文件锁 `run.lock`/`service.lock`；`stop_worker` 要求锁持有者进程仍存活才 SIGTERM | `run_gpqa_eval` |
+| 双实例并发写 | `fcntl` 文件锁 `run.lock`；`stop_worker` 要求锁持有者进程仍存活才 SIGTERM | `run_gpqa_eval` |
 | hook 装配失败污染引擎 | `install()` 抛错即 `restore()` 并记录；`ready.pt` 带 `errors`，驱动见错即止；`execute_model` 的 `finally` 保证清状态 | `AscendProbeWorker`、`Capture` |
 | 路由恢复错位（拿到别的 token/专家的 W2 输入） | 三种 dispatch 的排列元数据与真实量化分派逐元素比对；跨 rank `all_reduce` 失败标志；fanout 多重集与源 top-k 对账 | `map_*`、`summarize` |
 | 编辑漂移到未选中权重 | 字节保持编码 + 写后 `torch.equal` 校验，失败 `SystemExit`；输出目录已存在即拒绝 | `cmd_edit` |
@@ -1178,7 +1179,7 @@ A/B 可比性前置校验：两侧 `manifest.json` 的 `served_model/dataset_sha
 - **两条路线物理隔离**：`src/local_p50c` 与 `src/remote_a2` 互不 import；共有文件逐字节相同；README 明示不得混用的清单。
 - **运行时版本 pin**：避免 vLLM-Ascend 升级后 hook 锚点静默失效。
 - **诊断字段内嵌**：`elbow.fits`、`breakpoint_spread`、`selected_positive_share`、`coverage` 等直接写进产物，便于事后解释"为什么选了这么多列/目标"。
-- **技术债务**：(1) 三个编辑器 `a2_edit.py` / `a2_edit_finalresid.py` / `a2_edit_postnorm.py` 约 500 行逐字重复，仅 `residual_deltas` 与 method 字段不同，应抽公共模块 + 策略参数；(2) 评测脚本 `run_gpqa_eval/run_gpqa_64x3/run_aime26_quick` 各自硬编码 `RUN/URL/ARMS/SEEDS` 与重复的 `load_records/collect_one/rotate`，应抽公共 harness；(3) `probe_design.md` 中"43 层/4096/2048"为通用示意，与 DSV4.1 实际（40 层/5120/2304）不一致，代码实际从 `config.json` 读取，建议在文档中标注。
+- **技术债务**：(1) 三个编辑器 `a2_edit.py` / `a2_edit_finalresid.py` / `a2_edit_postnorm.py` 各 552/559/563 行，两两相同 533–555 行，仅 `residual_deltas` 与 method 字段不同，应抽公共模块 + 策略参数；(2) 评测脚本 `run_gpqa_eval/run_gpqa_64x3/run_aime26_quick` 各自硬编码 `RUN/URL/ARMS/SEEDS` 与重复的 `load_records/collect_one/rotate`，应抽公共 harness；(3) `probe_design.md` 中"43 层/4096/2048"为通用示意，与 DSV4.1 实际（40 层/5120/2304）不一致，代码实际从 `config.json` 读取，建议在文档中标注。
 
 ### 6.4 安全性
 
