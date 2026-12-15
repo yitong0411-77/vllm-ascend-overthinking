@@ -39,6 +39,8 @@ docs/
                     Smart Benchmark v2.0 中的原始分析报告
   experiment-summary-original.md  实验过程长文记录
   EXPERIMENT_INDEX.md              每组实验的证据入口
+  DESIGN.md                        工具链设计文档（场景、接口、测试设计、DFX）
+  DT_TESTING.md                    DT 设计与测试举证（用例清单、覆盖率、评审记录）
   FIGURES.md                       图表索引与版本说明
   PROVENANCE.md                    源代码来源与抽取说明
 figures/
@@ -88,7 +90,11 @@ pytest -q tests/remote_a2
 ```
 
 两组测试必须使用独立 pytest 进程，因为两条历史实现都包含名为
-`p50c_apply.py` 的顶层模块。
+`p50c_apply.py` 的顶层模块。`tests/local_p50c/test_a2_edit.py` 是脚本式自测，
+用 `python tests/local_p50c/test_a2_edit.py` 单独运行。
+
+用例清单（功能 / 异常 / 边界）、覆盖率与评审记录见
+[`docs/DT_TESTING.md`](docs/DT_TESTING.md)。
 
 NPU 采集和权重编辑需要完整 vLLM Ascend 运行环境、原始 checkpoint 和对应服务配置。
 抽取后的代码保留核心算法与运行脚本，但不是可脱离模型环境执行的端到端 demo。
