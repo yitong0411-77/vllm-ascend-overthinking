@@ -20,9 +20,9 @@
 
 **被测对象**：DeepSeek V4.1 overthinking 抑制工具链（`vllm-ascend-overthinking`，commit `97e62e1`）。该工具链通过 4 对同题探针采集 MoE 专家激活，闭式计算 overthinking 方向并对 12 个路由专家的 1,072 个神经元列做 MXFP4 字节保持的秩一编辑，再以严格配对的在线 A/B 评测验证。
 
-**DT 设计（文档举证：本文档、`docs/DESIGN.md` §5）**：按"正确性 > 稳定性 > 性能"原则设计四层测试策略（T1 CPU 合约测试 → T2 单对 smoke 采集 → T3 正式采集 → T4 在线 A/B 验收），下层不通过不上层，T2→T3 与 T4 的门禁均以代码断言形式固化。场景分析覆盖 4 个特性（量化格式编解码与字节保持编辑、专家打分/拐点选择/神经元选列、配对评测与长时监督、多窗口锚点与跨 chunk 聚合），每个特性均分析了功能、异常、边界三类场景，无整类缺失。
+**DT 设计（文档举证：本文档、`docs/DESIGN.md` §5）**：按"正确性 > 稳定性 > 性能"原则设计四层测试策略（T1 CPU 合约测试 → T2 单对 smoke 采集 → T3 正式采集 → T4 在线 A/B 验收），下层不通过不上层，T2→T3 与 T4 的门禁均以代码断言形式固化。场景分析覆盖 4 个特性（量化格式编解码与字节保持编辑、专家打分/拐点选择/神经元选列、配对评测与长时监督、多窗口锚点与跨 chunk 聚合）；其中前三个特性的功能、异常、边界三类场景均有用例，第四个特性（多窗口锚点）缺异常类用例，已列入改进项。
 
-**DT 代码（PR 举证：`tests/local_p50c/`、`tests/remote_a2/`）**：共 6 个测试文件、35 个 pytest 用例 + 1 个脚本式自测（5 段断言），全部纯 CPU 运行、不依赖 NPU 与模型权重，合计约 8 秒。按类型划分：功能类 26 个、异常类 8 个、边界类 11 个。覆盖 3 个以上特性。2026-12-15 本机实跑：`tests/local_p50c` 21 passed、`tests/remote_a2` 14 passed、脚本自测 ALL PASSED，通过率 100%。
+**DT 代码（PR 举证：`tests/local_p50c/`、`tests/remote_a2/`）**：共 6 个测试文件、35 个 pytest 用例 + 1 个脚本式自测（5 段断言），全部纯 CPU 运行、不依赖 NPU 与模型权重，合计约 8 秒。按类型划分：功能类 26 个、异常类 7 个、边界类 11 个。三个特性三类齐全。2026-12-15 本机实跑：`tests/local_p50c` 21 passed、`tests/remote_a2` 14 passed、脚本自测 ALL PASSED，通过率 100%。
 
 **DT 代码质量**：核心被测模块行覆盖——`a2_edit.py` 91%、`rescore_final_resid.py` 89%、`elbow_selection.py` 87%、`validate_edit_gpqa.py` 74%，6 个有直接对应测试文件的模块合计 71%；用例命名 `test_<行为>_<预期>`、各自独立建临时目录与假 checkpoint、固定随机种子、异常路径均断言具体错误类型，并含一条用 `inspect` 锁定"末层方向必须用 pre-hook"的契约测试。
 
@@ -71,12 +71,12 @@ T2 → T3 的硬门禁写在 `ascend_a2_measure.main()`：smoke 的 `capture-evi
 
 | 特性 | 功能场景 | 异常场景 | 边界场景 |
 |---|---|---|---|
-| **F1 量化格式编解码与字节保持编辑** | MXFP4 解码、编码、往返；FP8 块编解码；秩一编辑只改选中列且每列平行于 u；native / w4a4 两种 checkpoint 端到端编辑 | 缺 `finish_reason` 等输入不完整时报错（在 F3）；编辑目标证据不足（`complete_pairs=0`）被门禁剔除 | amax=6 → 尺度字节 127、amax=12 → 128（取整临界）；全 448 块尺度恰为 127；未命中 32 元素块逐字节保持；二次编码幂等 |
+| **F1 量化格式编解码与字节保持编辑** | MXFP4 解码、编码、往返；FP8 块编解码；秩一编辑只改选中列且每列平行于 u；native / w4a4 两种 checkpoint 端到端编辑 | 编辑目标证据不足（`complete_pairs=0`）被 `min_pairs` 门禁剔除（`test_a2_edit.py` ①）；**本特性无其它异常用例，见第 7 章** | amax=6 → 尺度字节 127、amax=12 → 128（取整临界）；全 448 块尺度恰为 127；未命中 32 元素块逐字节保持；二次编码幂等 |
 | **F2 专家打分、拐点选择与神经元选列** | `paired_diff_loose` 缺失侧补齐；量化 checkpoint 上 `score_layer`；多尺度拐点选目标；v1/v2 选列；末层 final-residual 重打分与符号翻转追踪 | 无拐点的直线曲线 → 返回空选择 + `no_significant_elbow`；无拐点的神经元曲线 → `ValueError`；owner 数 ≠ 1、count 不匹配 → `ValueError` | 曲线整体 ×37 后 cutoff 不变（尺度不变性）；负值尾部不参与选择；v2 列数落在 [64,128] 且 16 对齐 |
 | **F3 配对评测、答案解析与长时监督** | 10 组答案抽取；配对不齐拒绝出报告；两臂调度跑完后恢复原权重；看门狗区分"长任务"与"卡死" | HTTP 503 后重试成功；`request_sha256` 被篡改 → `Conflict`；服务身份变化 → `Conflict` 且响应进 `quarantine/` | `finish_reason=length` 仍计正确并标 `length_finish`；多字母歧义答案 → None；479 s 判 healthy、480 s 判 replace |
-| **F4 多窗口锚点与跨 chunk 聚合** | terminal / event / matched_position 三族 span 构造；重叠 span 合并；all-to-all 逆映射双射；跨 chunk 累加与 fanout 校验 | span 越界 / 非法类型被 `validate_spans` 拒绝 | `locate` 取第 n 次与最后一次出现；`char_to_token` 在序列末尾（偏移 = 长度）的映射 |
+| **F4 多窗口锚点与跨 chunk 聚合** | terminal / event / matched_position 三族 span 构造；重叠 span 合并；all-to-all 逆映射双射；跨 chunk 累加与 fanout 校验 | **无异常用例**：`validate_spans` 的越界/非法类型分支未被测试，见第 7 章 | `locate` 取第 n 次与最后一次出现；`char_to_token` 在序列末尾（偏移 = 长度）的映射 |
 
-四个特性的三类场景**均有用例覆盖**，不存在"整类缺失"。
+F1、F2、F3 三个特性的三类场景均有用例覆盖；**F4 缺异常类用例**（见第 7 章）。按考核口径，F4 若作为独立特性送评会被扣一档，因此第 3.3 节的"3 个特性"按 F1/F2/F3 计。
 
 ---
 
@@ -95,8 +95,8 @@ T2 → T3 的硬门禁写在 `ascend_a2_measure.main()`：smoke 的 `capture-evi
 | | `test_w4a4_end_to_end` | F1 | 功能 + 边界 | MXFP4 端到端；未命中 32 元素块的 packed/scale 逐字节保持 |
 | | `test_schema_v2_candidate_edit` | F1 | 功能 | schema v2 候选编辑路径，integrity 记录窗口与 8 列 |
 | `test_window_experiment.py` | `test_anchor_lookup_and_token_mapping` | F4 | 功能 + 边界 | `locate` 第 n 次 / 最后一次；`char_to_token` 末尾映射 |
-| | `test_window_families_and_matched_position` | F4 | 功能 | 三族 span 的精确 token 区间 |
-| | `test_span_validation_union_and_overlap` | F4 | 异常 + 功能 | `validate_spans` 越界 / 非法类型；`merge_spans` 合并重叠 |
+| | `test_window_families_and_matched_position` | F4 | 功能 | 三族 span 的精确 token 区间（4 个断言） |
+| | `test_span_validation_union_and_overlap` | F4 | 功能 | `validate_spans` 对合法输入归一化为元组；`merge_spans` 合并重叠区间 |
 | | `test_alltoall_inverse_mapping` | F4 | 功能 | `output_to_input_rows` 双射 |
 | | `test_offline_closed_form_and_pareto` | F2 | 功能 | `closed_form_q` 与直接计算一致；`pareto_front` 正确 |
 | | `test_summary_overlap_cross_chunk_and_fanout` | F4 | 功能 | `summarize` 跨 chunk 累加与 fanout 校验 |
@@ -143,9 +143,9 @@ python3 tests/local_p50c/test_a2_edit.py   # ALL PASSED（门禁剔除 0/4 目�
 | 脚本式自测 | 1 个文件、5 段断言 |
 | 通过率 | 35 / 35，脚本 ALL PASSED |
 | 功能类 | 26 个用例 |
-| 异常类 | 8 个用例（`ValueError` / `Conflict` / 空选择 / 输出隔离） |
+| 异常类 | 7 个用例（`ValueError` / `Conflict` / 空选择 / 输出隔离） |
 | 边界类 | 11 个用例（取整临界、末尾映射、阈值两侧、尺度不变、区间对齐） |
-| 场景完整性 | 全部 4 个特性均覆盖功能 / 异常 / 边界三类，无整类缺失 |
+| 场景完整性 | F1/F2/F3 三特性均覆盖功能 / 异常 / 边界；F4 缺异常类 |
 | 运行耗时 | 两组合计约 8 秒（纯 CPU） |
 
 > 计数口径：按第 2.1、2.2 节各用例"类型"列统计，一个用例可同时计入多类；`test_a2_edit.py` 的 5 段脚本断言不拆分计入。
@@ -157,8 +157,8 @@ python3 tests/local_p50c/test_a2_edit.py   # ALL PASSED（门禁剔除 0/4 目�
 ### 3.1 可读性与可维护性
 
 - **命名**：全部用例 `test_<被测行为>_<预期>` 风格（如 `test_elbow_selection_rejects_straight_line`），读名即知验证点；被测模块以 `importlib` 显式加载，不依赖包安装路径。
-- **独立**：每个用例自建 `TemporaryDirectory` 与假 checkpoint，用例间无共享状态；固定随机种子（`torch.manual_seed`）保证可重复。
-- **断言带信息**：异常路径统一用 `try/except/else: raise AssertionError("expected …")` 或 `pytest.raises`，失败时能直接看出期望的错误类型。
+- **独立**：需要落盘的用例各自使用 `TemporaryDirectory` 与假 checkpoint，用例间无共享状态；需要随机数据的用例固定 `torch.manual_seed` 保证可重复（纯函数级用例用常量输入，不依赖种子）。
+- **断言带信息**：异常路径用 `unittest.assertRaises`（`test_gpqa_eval.py`）或 `try/except/else: raise AssertionError("expected …")`（`test_final_resid.py`、`test_ascend_a2.py`），失败时能直接看出期望的错误类型。
 - **自带运行器**：每个文件末尾有 `__main__` 逐个执行并打印 `[PASS]/[FAIL]`，不装 pytest 也能跑。
 - **与源码解耦的契约测试**：`test_final_residual_contract_is_pre_norm_v1` 用 `inspect.getsource` 锁定"必须用 pre-hook、不能用 post-hook"，防止有人把 Norm 前方向改回 Norm 后而不改测试。
 
@@ -194,7 +194,7 @@ python3 tests/local_p50c/test_a2_edit.py   # ALL PASSED（门禁剔除 0/4 目�
 ### 3.3 对照考核口径
 
 - **"交付 1 个特性 DT 用例达到吃水线 70%；交付 3 个特性 DT 用例 100%"**：F1、F2、F3 各有独立测试文件且三类场景齐全（F4 亦有），满足 3 个特性。
-- **"功能、异常、边界每缺失一类扣 10%"**：四特性三类均覆盖，无扣分项。
+- **"功能、异常、边界每缺失一类扣 10%"**：送评的 F1/F2/F3 三特性三类均覆盖，无扣分项；F4 缺异常类，不单独送评。
 - 建议自评档位：**良好**（理由：3 个特性达标、三类齐全、核心模块 87%–91%；但 `validate_edit_aime.py` 无直接测试、`test_a2_edit.py` 未被 pytest 收集，尚未到"优秀"）。**最终档位以 Committer 组内评审为准。**
 
 ---
@@ -254,8 +254,9 @@ python3 tests/local_p50c/test_a2_edit.py   # ALL PASSED（门禁剔除 0/4 目�
 
 | 缺口 | 风险 | 建议 | 优先级 |
 |---|---|---|---|
+| F4（多窗口锚点）无异常用例：`validate_spans` 的越界 / 非法类型分支未被测试 | 该特性三类场景缺一类 | 补一个 `assertRaises(ValueError)` 用例覆盖非法 span |
 | `test_a2_edit.py` 是 `main()` 脚本，pytest 不收集 | CI 漏跑，考核清点时少算 1 个文件 | 重构为 5 个 `test_` 函数（门禁 / sweep 单调 / edit 落地 / 字节保持 / 尺度保持） | 高 |
-| `validate_edit_aime.py`（500 行，9%）无直接测试，含 T4 的 `gates` 合取逻辑 | 验收门禁被误改不可见 | 用两组合成 collection 驱动 `compare`，逐项验证 7 个门禁 | 高 |
+| `validate_edit_aime.py`（615 行，9%）无直接测试，含 T4 的 `gates` 合取逻辑 | 验收门禁被误改不可见 | 用两组合成 collection 驱动 `compare`，逐项验证 7 个门禁 | 高 |
 | `mxfp4_encode` 的字节保持分支（命中块尺度取 `max`）只在端到端里间接覆盖 | 尺度漂移回归不可见 | 增加"原尺度更大时保留原尺度字节"的直接断言 | 中 |
 | `Capture.map_allgather / map_alltoall / map_mc2` 与 `grouped_rows` 无 CPU 单测 | 路由恢复逻辑改动只能靠 NPU smoke 发现 | 用假 dispatcher/output 对象 + 固定张量做函数级测试 | 中 |
 | `ascend_final_resid_worker` 的 `norm_pre` 切片无单测 | 分块边界上 terminal 窗口漏采 | 合成 hidden/batch 张量验证 `lo/stop` 切片 | 中 |
