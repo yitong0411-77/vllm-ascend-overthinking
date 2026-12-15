@@ -4,7 +4,7 @@
 |---|---|
 | 文档版本 | V1.0 |
 | 文档日期 | 2026-12-15 |
-| 对应代码 | `vllm-ascend-overthinking` commit `97e62e1`（`main`） |
+| 对应代码 | `vllm-ascend-overthinking` commit `9927bf7`（`main`，已推送） |
 | 适用范围 | `src/local_p50c/`、`src/remote_a2/`、`tests/` |
 | 被测特性 | DeepSeek V4.1 overthinking 抑制工具链（p50c 闭式权重编辑） |
 | 上游文档 | `docs/DESIGN.md`（§2.13、§5）、`README.md`、`docs/PROVENANCE.md` |
